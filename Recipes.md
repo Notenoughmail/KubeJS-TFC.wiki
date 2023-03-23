@@ -152,3 +152,34 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 // 2mB of bismuth bronze becomes an oak log when catalyzed by a bucket for 20 ticks
 event.recieps.tfc.bloomery('minecraft:oak_log', Fluid.of('tfc:metal/bismuth_bronze', 2), 'minecraft:bucket;, 20)
 ```
+
+## Casting
+See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#casting)!
+
+- 1st argument: An item stack, the result of the recipe
+- 2nd argument: An item ingredient, this only matches the mold item itself
+- 3rd argument: A [fluid stack ingredient](<wrappers#fluid-stack-ingredient>)
+- 4th argument: A number, in the range [0, 1], representing the chance that the mold will break upon completion of this recipe
+
+### Example
+```js
+// 100mB of sterling silver in a saw head mold produces an oak log; the mold has a 50% chance of breaking
+event.recipes.tfc.casting('minecraft:oak_log', 'tfc:ceramic/saw_head_mold', FluidStackIngredient.of('#tfc:sterling_silver', 100), 0.5)
+```
+
+## Chiseling
+See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#chiseling)!
+
+- 1st argument: A string representing the block state result
+- 2nd argument: A [block ingredient](<wrappers#block-ingredient>)
+- *optional 3rd argument*: a string representing the chiseling mode, 'smooth', 'slab', or 'stair' are accepted, defaults to 'smooth'
+
+### Extra Methods
+- `.extraDrop(item stack provider)`: An [item stack provider](<wrappers#item-stack-provider>) specifying an item to be dropped upon chiseling
+- `.itemIngredients(ingredients...)`: A list of ingredients specifying the chisel, ingredients must be in the `tfc:chisels` tag
+
+### Example
+```js
+// get five brass rods and a diamond block when chiseling a sapling in slab mode using either a copepr or blue steel chisel
+event.recipes.tfc.chisel('minecraft:diamond_block', '#minecraft:saplings', 'slab').extraDrop('5x tfc:metal/rod/brass').itemIngredients('tfc:metal/chisel/copper', 'tfc:metal/chisel/blue_steel')
+```
