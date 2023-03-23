@@ -12,7 +12,7 @@ The following recipes are supported by KubeJS TFC
 - [Chiseling](#chiseling)
 - [Collapse](#collapse)
 - [Heating](#heating)
-- [Knapping](#knapping)
+- [Knapping (clay/fire clay/leather)](#knapping)
 - [Landslide/Collapse](#landslide-collapse)
 - [Loom](#loom)
 - [Simple Pot](#simple-pot)
