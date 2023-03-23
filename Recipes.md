@@ -257,3 +257,33 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 // get one oak log from one oak plank after working the loom fifty times
 event.recipes.tfc.loom('minecraft:oak_log', 'minecraft:oak_planks', 50)
 ```
+
+## Simple Pot
+See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes-pot/#simple-pot)!
+
+- 1st argument: A list of results containing:
+  - A fluid stack
+  - Up to five item stacks
+- 2nd argument: A list of ingredients containing:
+  - A [fluid stack ingredient](<wrappers#fluid-stack-ingredient>)
+  - Up to five item ingredients
+- 3rd argument: An integer, representing the number of ticks the pot must boil for
+- 4th argument: A number, representing the temperature the pot must reach to begin boiling
+
+### Example
+```js
+// boil 60mB of water and a cornflower at 50℃ for 20 ticks and get 50mB of light blue dye
+event.recipes.tfc.pot(Fluid.of('tfc:light_blue_dye', 50), [Fluid.of('minecraft:water', 60), 'minecraft:cornflower'], 20, 50)
+```
+
+## Quern
+See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#quern)!
+
+- 1st argument: An [item stack provider](<wrappers#item-stack-provider>) representing the output of the recipe
+- 2nd argument: An item ingredient
+
+### Example
+```js
+// grind one bone meal into 3 bones
+event.recipes.tfc.quern('3x minecraft:bone', 'minecraft:bone_meal')
+```
