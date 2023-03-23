@@ -125,3 +125,30 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 // get 20mB of milk and 3 oak logs when 3 oak logs and 200mB of water are sealed together for 200 ticks
 event.recipes.tfc.barrel_sealed([Fluid.of('minecraft:milk', 20), '3x minecraft:iak_log'], [Fluid,of('minecraft:water', 200), 3x minecraft:oak_log'], 200)
 ```
+
+## Blast Furnace
+See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#blast-furnace)!
+
+- 1st argument: A result fluid
+- 2nd argument: A [fluid stack ingredient](<wrappers#fluid-stack-ingredient>)
+- 3rd argument: The catalyst, an item ingredient
+
+### Example
+```js
+// 1mB of zinc for 1mB of bismuth bronze catalyzed by a bucket
+event.recipes.tfc.blast_furnace(Fluid.of('tfc:metal/bismuth_bronze', 1), Fluid.of('tfc:metal/zinc', 1), 'minecraft:bucket')
+```
+
+## Bloomery
+See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#bloomery)!
+
+- 1st argument: An [item stack provider](<wrappers#item-stack-provider>) representing the result
+- 2nd argument: A [fluid stack ingredient](<wrappers#fluid-stack-ingredient>) representing the input fluid
+- 3rd argument: The catalyst, an item ingredient
+- 4th argument: An integer, representing the duration in ticks until the bloomery is complete
+
+### Example
+```js
+// 2mB of bismuth bronze becomes an oak log when catalyzed by a bucket for 20 ticks
+event.recieps.tfc.bloomery('minecraft:oak_log', Fluid.of('tfc:metal/bismuth_bronze', 2), 'minecraft:bucket;, 20)
+```
