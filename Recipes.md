@@ -81,11 +81,47 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 - 2nd argument: A [fluid stack ingredient](<wrappers#fluid-stack-ingredient>)
 - 3rd argument: A [fluid stack ingredient](<wrappers#fluid-stack-ingredient>)
 
-### Extra Methods
+### Extra Method
 - `.sound(string)`: A string, representing the registry name of a sound event, which is played when the recipe finishes, defaults to `minecraft:block.brewing_stand.brew`
 
 ### Example
 ```js
 // combine 50mB of water and 5mB of zinc to make 50mB of milk
 event.recipes.tfc.barrel_instant_fluid(Fluid.of('minecraft:milk', 50), FluidStackIngredient.water(50), Fluid.of('tfc:metal/zinc', 5))
+```
+
+## Barrel Instant
+See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#barrel-instant)!
+
+- 1st argument: A result list containing either a fluid, an [item stack provider](<wrappers#item-stack-provider>), or both
+- 2nd argument: An ingredient item
+- 3rd argument: A [fluid stack ingredient](<wrappers#fluid-stack-ingredient>)
+
+### Extra Method
+- `.sound(string)`: A string, representing the registry name of a sound event, which is played when the recipe finishes, defaults to `minecraft:block.brewing_stand.brew`
+
+### Examples
+```js
+// get 5 oak logs for every 2 diamond blocks and 200mB of anything in the tfc:sterling_silver fluid tag
+event.recipes.tfc.barrel_instant('5x minecraft:oak_log', '2x minecraft:diamond_block', FluidStackIngredient.of('#tfc:sterling_silver', 200))
+// get 3 diamond blocks and 20mB of corn whiskey for every 3 dark oak logs and 1000mB of water
+event.recipes.tfc.barrel_instant(['3x minecraft:diamond_block', Fluid.of('tfc:corn_whiskey', 20)], '3x minecraft:dark_oak_log', Fluid.water())
+```
+
+## Barrel Sealed
+See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#barrel-sealed)!
+
+- 1st argument: A result list containing either a fluid, an [item stack provider](<wrappers#item-stack-provider>), or both
+- 2nd argument: An ingredient list containing a [fluid stack ingredient](<wrappers#fluid-stack-ingredient>), an item ingredient, or both
+- 3rd argument: An integer, representing the number of ticks that the barrel must be sealed for. A duration of -1 will be considered infinite, doing so should be accompanied either an onSeal or onUnseal, or both method(s)
+
+### Extra Methods
+- `.sound(string)`: A string, representing the registry name of a sound event, which is played when the recipe finishes, defaults to `minecraft:block.brewing_stand.brew`
+- `.onSeal(item stack provider)`: An object representing an [item stack provider](<wrappers#item-stack-provider>), sets the `on_seal` property to an equal item stack provider
+- `.onUnseal(item stack provider)`: An object representing an [item stack provider](<wrappers#item-stack-provider>), sets the `on_unseal` property to an equal item stack provider
+
+### Example
+```js
+// get 20mB of milk and 3 oak logs when 3 oak logs and 200mB of water are sealed together for 200 ticks
+event.recipes.tfc.barrel_sealed([Fluid.of('minecraft:milk', 20), '3x minecraft:iak_log'], [Fluid,of('minecraft:water', 200), 3x minecraft:oak_log'], 200)
 ```
