@@ -19,7 +19,7 @@ The following recipes are supported by KubeJS TFC
 - [Rock Knapping](#rock-knapping)
 - [Scraping](#Scraping)
 
-KubeJS TFC also adds three type [wrappers](<wrappers>) for easier building of recipes, they will be linked in each recipe just like TFC's [Official Docs](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#heating) do. In addition the appropriate recipe page will be link from each recipe.
+KubeJS TFC also adds three type [wrappers](<wrappers>) for easier building of recipes, they will be linked in each recipe just like TFC's [Official Docs](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#heating) do. In addition the appropriate recipe page will be linked from each recipe.
 
 ## Alloy
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#alloy)!
@@ -184,7 +184,7 @@ event.recipes.tfc.chisel('minecraft:diamond_block', '#minecraft:saplings', 'slab
 ```
 
 ## Collapse/Landslide
-See the [collapse](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#collapse) and [landslide](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#landslide) main pages!
+See the [collapse](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#collapse) and [landslide](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#landslide) main pages! **Note:** The syntax is exactly the same for collapse and landsliding recipes, thus they are shown together
 
 - 1st argument: One of two options:
   - A boolean representing the `copy_input` property, defaults to false. *Only use this with the value **true***
@@ -221,4 +221,39 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 event.recipes.tfc.heating(Fluid.of('minecraft:water', 50), 'minecraft:clay', 50)
 //get nothing when fire clay is raised to 50℃
 event.recipes.tfc.heating('tfc:fire_clay', 50)
+```
+
+## Knapping
+See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#knapping)! **Note:** The syntax is exactly the same for clay, fire clay, and leather knapping recipes, thus they are shown together
+
+- 1st argument: An item stack, the result
+- 2nd argument: A pattern
+
+### Extra Method
+- `.outsideSlotNotRequired()`: Sets the `outside_slot_required` property to false
+
+### Examples
+```js
+// get a large prepared hide for removing a single square
+event.recipes.tfc.clay_knapping('tfc:large_prepared_hide', ['XXX', 'X X', 'XXX'])
+// get a large prepared hide for having an 'I' shaped are of fire clay, ignoring the area around it
+event.recipes.tfc.fire_clay_knapping('tfc:large_prepared_hide', ['XXX', ' X ', 'XXX']).outsideSlotNotRequired()
+// knap leather into an x shaped to get a large prepared hide
+event.recipes.tfc.leather_knapping('tfc:large_prepared_hide', ['X   X', ' X X ', '  X  ', ' X X ', 'X   X'])
+```
+
+## Loom
+See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#loom)!
+
+- 1st argument: An [item stack provider](<wrappers#item-stack-provider>), representing the result item
+- 2nd argument: An item stack ingredient
+- *optional 3rd argument*: An integer which determines how many steps of the loom's working animation need to be completed to produce the result, defaults to the stack size of the item stack ingredient
+
+### Extra Method
+- `.inProgressTexture(string)`: The texture used in the loom when rendering this recipe, defaults to `minecraft:block/white_wool`
+
+### Example
+```js
+// get one oak log from one oak plank after working the loom fifty times
+event.recipes.tfc.loom('minecraft:oak_log', 'minecraft:oak_planks', 50)
 ```
