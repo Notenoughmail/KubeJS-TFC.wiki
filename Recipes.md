@@ -10,10 +10,9 @@ The following recipes are supported by KubeJS TFC
 - [Bloomery](#bloomery)
 - [Casting](#casting)
 - [Chiseling](#chiseling)
-- [Collapse](#collapse)
+- [Collapse/Landslide](#collapselandslide)
 - [Heating](#heating)
 - [Knapping (clay/fire clay/leather)](#knapping)
-- [Landslide/Collapse](#landslide-collapse)
 - [Loom](#loom)
 - [Simple Pot](#simple-pot)
 - [Quern](#quern)
@@ -172,7 +171,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 
 - 1st argument: A string representing the block state result
 - 2nd argument: A [block ingredient](<wrappers#block-ingredient>)
-- *optional 3rd argument*: a string representing the chiseling mode, 'smooth', 'slab', or 'stair' are accepted, defaults to 'smooth'
+- *optional 3rd argument*: A string representing the chiseling mode, 'smooth', 'slab', or 'stair' are accepted, defaults to 'smooth'
 
 ### Extra Methods
 - `.extraDrop(item stack provider)`: An [item stack provider](<wrappers#item-stack-provider>) specifying an item to be dropped upon chiseling
@@ -182,4 +181,44 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 ```js
 // get five brass rods and a diamond block when chiseling a sapling in slab mode using either a copepr or blue steel chisel
 event.recipes.tfc.chisel('minecraft:diamond_block', '#minecraft:saplings', 'slab').extraDrop('5x tfc:metal/rod/brass').itemIngredients('tfc:metal/chisel/copper', 'tfc:metal/chisel/blue_steel')
+```
+
+## Collapse/Landslide
+See the [collapse](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#collapse) and [landslide](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#landslide) main pages!
+
+- 1st argument: One of two options:
+  - A boolean representing the `copy_input` property, defaults to false. *Only use this with the value **true***
+  - A string representing the block state result
+- 2nd argument: A [block ingredient](<wrappers#block-ingredient>)
+
+### Examples
+```js
+// a gold block collapse into a diamond block
+event.recipes.tfc.collapse('minecraft:diamond_block', 'minecraft:gold_block')
+// a log collapse into itself, preserving its block state
+event.recipes.tfc.collapse(true, '#minecraft:logs')
+// an oak log landslides into a dark oak log with a block state matching axis=y
+event.recipes.tfc.landslide('minecraft:dark_oak_log[axis=y]', 'minecraft:oak_log')
+```
+
+## Heating
+See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#heating)!
+
+- *optional 1st argument*: A list of either, a fluid result, an [item stack provider](<wrappers#item-stack-provider>), both, or neither
+- 2nd[^1] argument: An ingredient item
+- 3rd[^2] argument: A number, representing the temperature above which this item will convert to its outputs
+
+[^1]: If the argument list is only two long this is the first argument
+
+[^2]: If the argument list is only two long this is the second argument
+
+### Extra Method
+- `.useDurability()`: sets the `use_durability` property to true
+
+### Examples
+```js
+// get 50mB of water when a clay block is raised to 50℃
+event.recipes.tfc.heating(Fluid.of('minecraft:water', 50), 'minecraft:clay', 50)
+//get nothing when fire clay is raised to 50℃
+event.recipes.tfc.heating('tfc:fire_clay', 50)
 ```
