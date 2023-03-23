@@ -17,7 +17,7 @@ The following recipes are supported by KubeJS TFC
 - [Simple Pot](#simple-pot)
 - [Quern](#quern)
 - [Rock Knapping](#rock-knapping)
-- [Scraping](#Scraping)
+- [Scraping](#scraping)
 
 KubeJS TFC also adds three type [wrappers](<wrappers>) for easier building of recipes, they will be linked in each recipe just like TFC's [Official Docs](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#heating) do. In addition the appropriate recipe page will be linked from each recipe.
 
@@ -286,4 +286,36 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 ```js
 // grind one bone meal into 3 bones
 event.recipes.tfc.quern('3x minecraft:bone', 'minecraft:bone_meal')
+```
+
+## Rock Knapping
+See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#rock-knapping)!
+
+- 1st argument: An item stack, the result
+- 2nd argument: A pattern
+- 3rd argument: An item ingredient
+
+### Extra Method
+- `.outsideSlotNotRequired()`: Sets the `outside_slot_required` property to false
+
+### Example
+```js
+// knap sedimentary rocks into large prepared hide
+event.recipes.tfc.rock_knapping('tfc:large_prepared_hide', ['XX', 'XX', 'XX'], #tfc:sedimentary_rock')
+```
+
+## Scraping
+See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#scraping)!
+
+- 1st argument: An [item stack provider](<wrappers#item-stack-provider>) representing the output of the recipe
+- 2nd argument: An item ingredient
+
+### Extra Methods
+- `.inputTexture(string)`: Sets the `input_texture` property, defaults to 'tfc:item/hide/large/soaked'
+- `.outputTexture(string)`: Sets the `output_texture` property, defaults to 'tfc:item/hide/large/scraped'
+
+### Example
+```js
+// scrape a rose gold double sheet into 5 oak logs
+event.recipes.tfc.scraping('5x minecraft:oak_log', 'tfc:metal/double_sheet/rose_gold')
 ```
