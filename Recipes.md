@@ -208,9 +208,9 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 - 2nd[^1] argument: An ingredient item
 - 3rd[^2] argument: A number, representing the temperature above which this item will convert to its outputs
 
-[^1]: If the argument list is only two long this is the first argument
+[^1]: If the argument list is only two long (for instance when there is no result) this is the first argument
 
-[^2]: If the argument list is only two long this is the second argument
+[^2]: If the argument list is only two long (for instance when there is no result) this is the second argument
 
 ### Extra Method
 - `.useDurability()`: sets the `use_durability` property to true
