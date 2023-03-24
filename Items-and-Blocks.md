@@ -108,7 +108,9 @@ For the example below the textures would be
 - kubejs/textures/entity/projectiles/my_javelin_javelin.png
 
 ### Example
+```js
 event.create('my_javelin', 'tfc_javelin')
+```
 
 # Custom Blocks
 - [Aqueduct](<#aqueduct>)
