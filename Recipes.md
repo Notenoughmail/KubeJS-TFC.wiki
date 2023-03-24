@@ -301,7 +301,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 ### Example
 ```js
 // knap sedimentary rocks into large prepared hide
-event.recipes.tfc.rock_knapping('tfc:large_prepared_hide', ['XX', 'XX', 'XX'], #tfc:sedimentary_rock')
+event.recipes.tfc.rock_knapping('tfc:large_prepared_hide', ['XX', 'XX', 'XX'], '#tfc:sedimentary_rock')
 ```
 
 ## Scraping
