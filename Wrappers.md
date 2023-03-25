@@ -30,7 +30,7 @@ A fluid stack ingredient is a list of strings representing a fluid, or if prepen
 
 ## Methods
 ### Of
-This accepts a this of strings and optionally an integer and creates a fluid stack ingredient
+This accepts a list of strings and optionally an integer and creates a fluid stack ingredient
 ```js
 // returns fluid stack ingredient which represents 1000mB of light blue dye
 FluidStackIngredient.of('tfc:light_blue_dye')
