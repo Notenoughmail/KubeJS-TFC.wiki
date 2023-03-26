@@ -21,6 +21,9 @@ The following recipes are supported by KubeJS TFC
 
 KubeJS TFC also adds three type [wrappers](<wrappers>) for easier building of recipes, they will be linked in each recipe just like TFC's [Official Docs](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#heating) do. In addition the appropriate recipe page will be linked from each recipe.
 
+#### A Small Note
+In several places TFC will take ingredients of tool items. Noramlly when writing json recipes, this would be no problem, however due to the way KubeJS processes ingredient items, items with durability automatically have nbt attached to them specifying that their damage be 0. This can be stopped by using `Item.of()` and the `.ignoreNBT()` method.
+
 ## Alloy
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#alloy)!
 
@@ -179,7 +182,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 
 ### Example
 ```js
-// get five brass rods and a diamond block when chiseling a sapling in slab mode using either a copepr or blue steel chisel
+// get five brass rods and a diamond block when chiseling a sapling in slab mode using either a copper or blue steel chisel
 event.recipes.tfc.chisel('minecraft:diamond_block', '#minecraft:saplings', 'slab').extraDrop('5x tfc:metal/rod/brass').itemIngredients('tfc:metal/chisel/copper', 'tfc:metal/chisel/blue_steel')
 ```
 
