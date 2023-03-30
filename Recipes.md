@@ -128,6 +128,9 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 event.recipes.tfc.barrel_sealed([Fluid.of('minecraft:milk', 20), '3x minecraft:iak_log'], [Fluid,of('minecraft:water', 200), 3x minecraft:oak_log'], 200)
 ```
 
+### Further Necessities
+When sealed, a translatable component describing the recipe will appear in the UI. The structure of the lang key is `'tfc.recipe.barrel.' + <recipe_id namespace> + '.' + <recipe_id path>` with all backslashes (/) replaced with periods. Alternatively, just try the recipe in-game and translate the lang key seen.
+
 ## Blast Furnace
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#blast-furnace)!
 
