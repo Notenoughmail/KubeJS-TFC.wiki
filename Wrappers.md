@@ -93,13 +93,31 @@ Adds a [copy forging bonus](https://terrafirmacraft.github.io/Documentation/1.18
 Adds a [copy heat](https://terrafirmacraft.github.io/Documentation/1.18.x/data/item-stack-modifiers/#copy-heat) modifier
 #### copyInput()
 Adds a [copy input](https://terrafirmacraft.github.io/Documentation/1.18.x/data/item-stack-modifiers/#copy-input) modifier, recommended if using an empty item stack
+#### dyeLeather(string)
+Adds a `tfc:dye_leather` modifier with the color defined by the string provided, must match a dye color (red, cyan, etc.)
 #### emptyBowl()
 Adds an [empty bowl](https://terrafirmacraft.github.io/Documentation/1.18.x/data/item-stack-modifiers/#empty-bowl) modifier
 #### addBait()
 Adds an [add bait](https://terrafirmacraft.github.io/Documentation/1.18.x/data/item-stack-modifiers/#add-bait-to-rod) modifier
 #### sandwich()
-Adds a [sandwich](https://terrafirmacraft.github.io/Documentation/1.18.x/data/item-stack-modifiers/#sandwich) modifer
+Adds a [sandwich](https://terrafirmacraft.github.io/Documentation/1.18.x/data/item-stack-modifiers/#sandwich) modifier
+#### copyOldestFood()
+Adds a `tfc:copy_oldest_food` modifier
 #### simpleModifier(string)
 Adds a modifier with the type defined by the provided string
 #### jsonModifier(json element)
 Adds a modifier defined by the provided json element
+
+---
+ 
+If [FirmaLife](https://www.curseforge.com/minecraft/mc-mods/firmalife) is installed the following are also available
+#### burrito()
+Adds a `firmalife:burrito` modifier
+#### pie()
+Adds a `firmalige:pie` modifier
+#### pizza()
+Adds a `firmalife:pizza` modifier
+#### copyDynamicFood()
+Adds a `firmalife:copy_dynamic_food` modifier
+#### emptyPan()
+Adds a `firmalife:empty_pan` modifier
