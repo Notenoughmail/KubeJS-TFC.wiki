@@ -25,7 +25,7 @@ The following recipes are supported by KubeJS TFC
 - [Extra Products Shaped Crafting](#extra-products-shaped-crafting)
 - [Extra Products Shapeless Crafting](#extra-products-shapeless-crafting)
 
-If you have [Firmalife](https://www.curseforge.com/minecraft/mc-mods/firmalife) installed, the following recipes are also supported
+If you have [FirmaLife](https://www.curseforge.com/minecraft/mc-mods/firmalife) installed, the following recipes are also supported
 - [Drying](#drying)
 - [Smoking](#smoking)
 - [Mixing Bowl](#mixing-bowl)
