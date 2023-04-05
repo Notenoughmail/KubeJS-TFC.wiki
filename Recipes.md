@@ -18,6 +18,20 @@ The following recipes are supported by KubeJS TFC
 - [Quern](#quern)
 - [Rock Knapping](#rock-knapping)
 - [Scraping](#scraping)
+- [Advanced Shaped Crafting](#advanced-shaped-crafting)
+- [Advanced Shapeless Crafting](#advanced-shapeless-crafting)
+- [Damage Inputs Shaped Crafting](#damage-inputs-shaped-crafting)
+- [Damage Inputs Shapeless Crafting](#damage-inputs-shapeless-crafting)
+- [Extra Products Shaped Crafting](#extra-products-shaped-crafting)
+- [Extra Products Shapeless Crafting](#extra-products-shapeless-crafting)
+
+If you have [Firmalife](https://www.curseforge.com/minecraft/mc-mods/firmalife) installed, the following recipes are also supported
+- [Drying](#drying)
+- [Smoking](#smoking)
+- [Mixing Bowl](#mixing-bowl)
+- [Pumpkin Knapping](#pumpkin-knapping)
+- [Oven](#oven)
+- [Vat](#vat)
 
 KubeJS TFC also adds three type [wrappers](<wrappers>) for easier building of recipes, they will be linked in each recipe just like TFC's [Official Docs](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#heating) do. In addition the appropriate recipe page will be linked from each recipe.
 
@@ -268,7 +282,7 @@ event.recipes.tfc.loom('minecraft:oak_log', 'minecraft:oak_planks', 50)
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes-pot/#simple-pot)!
 
 - 1st argument: A list of results containing:
-  - A fluid stack
+  - Up to one fluid stack
   - Up to five item stacks
 - 2nd argument: A list of ingredients containing:
   - A [fluid stack ingredient](<wrappers#fluid-stack-ingredient>)
@@ -324,4 +338,214 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 ```js
 // scrape a rose gold double sheet into 5 oak logs
 event.recipes.tfc.scraping('5x minecraft:oak_log', 'tfc:metal/double_sheet/rose_gold')
+```
+
+## Advanced Shaped Crafting
+See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/crafting/#advanced-shaped-crafting)!
+
+- 1st argument: An [item stack provider](<wrappers#item-stack-provider>)
+- 2nd argument: A pattern, the same as KubeJS' native crafting recipe
+- 3rd argument: A pattern key, the same as KubeJS' native crafting recipe
+- 4th argument: An integer, representing the row (0 indexed) of the pattern. Used to determine the input item of the item stack provider
+- 5th argument: An integer, representing the column (0 indexed) of the pattern. Used to determine the input item of the item stack provider
+
+### Extra Methods
+Advanced Shaped Crafting inherits any extra methods which vanilla/KubeJS shaped crafting has, including `.noMirror()` and `.noShrink()`
+
+### Example
+```js
+// Craft a hammer and a copper ingot together to get two copper rods with the same heat as the copper ingot
+event.recipes.tfc.advanced_shaped_crafting(ItemProvider.of('2x tfc:metal/rod/copper').copyHeat(), [
+  'A', 
+  'B'
+], {
+  A: Item.of('#tfc:hammers').ignoreNBT(),
+  B: 'tfc:metal/ingot/copper'
+}, 1, 0)
+```
+
+## Advanced Shapeless Crafting
+See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/crafting/#advanced-shapeless-crafting)!
+
+- 1st argument: An [item stack provider](<wrappers#item-stack-provider>)
+- 2nd argument: A list of item ingredients, the first ingredient will be treated as the input item for the item stack provider
+
+### Example
+```js
+// Craft a hammer, and two copper ingots together to get a copper double ingot whose temperature is defined by the first copper ingot
+event.recipes.tfc.advanced_shapeless_crafting(ItemProvider.of('tfc:metal/double_ingot/copper', [
+  '2x tfc:metal/ingot/copper',
+  Item.of('#tfc:hammers').ignoreNBT()
+])
+```
+
+## Damage Inputs Shaped Crafting
+See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/crafting/#damage-inputs)!
+
+This recipe has two possible syntaxes. 
+
+The first:
+- 1st argument: A KubeJS shaped crafting recipe, including [advanced shaped crafting](#advanced-shaped-crafting), [extra products shaped crafting](#extra-products-shaped-crafting), and KubeJS' default shaped crafting
+
+The second matches the syntax of KubeJS' default shaped crafting recipes, see their [wiki](https://wiki.latvian.dev/books/kubejs-legacy/page/recipeeventjs) for specifics
+
+### Extra Methods
+Damage inputs shaped crafting inherits any extra methods which vanilla/KubeJS shaped crafting has, including `.noMirror()` and `.noShrink()`
+
+### Examples
+```js
+// The crafting recipe of a chest but a saw in the center
+
+// First syntax style
+event.recipes.tfc.damage_inputs_shaped_crafting(event.shaped('minecraft:chest', [
+  'AAA',
+  'ABA',
+  'AAA'
+], {
+  A: '#minecraft:planks',
+  B: Item.of('#tfc:saws').ignoreNBT()
+}))
+
+// Second syntax style
+event.recipes.tfc.damage_inputs_shaped_crafting('minecraft:chest', [
+  'AAA',
+  'ABA',
+  'AAA'
+], {
+  A: '#minecraft:planks',
+  B: Item.of('#tfc:saws').ignoreNBT()
+})
+```
+
+## Damage Inputs Shapeless Crafting
+See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/crafting/#damage-inputs)!
+
+This recipe has two possible syntaxes. 
+
+The first:
+- 1st argument: A KubeJS Shapeless crafting recipe, including [advanced shapeless crafting](#advanced-shapeless-crafting), [extra products shapeless crafting](#extra-products-shapeless-crafting), and KubeJS' default shapeless crafting
+
+The second matches the syntax of KubeJS' default shapeless crafting recipes, see their [wiki](https://wiki.latvian.dev/books/kubejs-legacy/page/recipeeventjs) for specifics
+
+### Examples
+```js
+// Craft a hammer and a bone to get 5 bone meal
+
+// First syntax style
+event.recipes.tfc.damage_inputs_shapeless_crafting(event.shapeless('5x minecraft:bone_meal', [
+  'minecraft:bone',
+  Item.of('#tfc:hammers').ignoreNBT()
+]))
+
+// Second syntax style
+event.recipes.tfc.damage_inputs_shapeless_crafting('5x minecraft:bone_meal', [
+  'minecraft:bone',
+  Item.of('#tfc:hammers').ignoreNBT()
+])
+```
+
+## Extra Products Shaped Crafting
+See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/crafting/#extra-products)!
+
+- 1st argument: A list of item stacks representing the extra products of the recipe
+- 2nd argument: A KubeJS shaped crafting recipe, including [advanced shaped crafting](#advanced-shaped-crafting), [damage inputs shaped crafting](#damage-inputs-shaped-crafting), and KubeJS' default shaped crafting
+
+### Example
+```js
+// Get an oak log as an extra product of crafting two bones together to get a piece of coal
+event.recipes.tfc.extra_products_shaped_crafting('minecraft:oak_log', event.shaped('minecraft:coal', [
+  'A',
+  'A'
+], {
+  A: 'minecraft:bone'
+}))
+```
+
+## Extra Products Shapeless Crafting
+See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/crafting/#extra-products)!
+
+- 1st argument: A list of item stacks representing the extra products of the recipe
+- 2nd argument: A KubeJS shapeless crafting recipe, including [advanced shapeless crafting](#advanced-shapeless-crafting), [damage inputs shapeless crafting](#damage-inputs-shapeless-crafting), and KubeJS' default shapeless crafting
+
+### Example
+```js
+// Get an oak log as an extra product of crafting three sticks together to get a diamond block
+event.recipes.tfc.extra_products_shapeless_crafting('minecraft:oak_log', event.shapeless('minecraft:diamond_block', [
+  '3x minecraft:stick'
+]))
+```
+
+## Drying
+- 1st argument: An [item stack provider](<wrappers#item-stack-provider>) representing the output of the recipe
+- 2nd argument: An item ingredient
+
+### Example
+```js
+// Dry a log into sticks
+event.recipes.firmalife.drying('4x minecraft:stick', '#minecraft:logs')
+```
+
+## Smoking
+- 1st argument: An [item stack provider](<wrappers#item-stack-provider>) representing the output of the recipe
+- 2nd argument: An item ingredient
+
+### Example
+```js
+// Smoke raw beef into cooked beef
+event.recipes.firmalife.smoking('minecraft:cooked_beef', 'minecraft:raw_beef')
+```
+
+## Mixing Bowl
+- 1st argument: A list of results containing:
+  - Up to one fluid stack
+  - Up to five item stacks
+- 2nd argument: A list of ingredients containing:
+  - Up to one [fluid stack ingredient](<wrappers#fluid-stack-ingredient>)
+  - Up to five item ingredients
+
+### Example
+```js
+// Mix 1000mB of water and 3 bone meal to get 1 glue and 50mB of limewater
+event.recipes.firmalife.mixing_bowl(['tfc:glue', Fluid.of('tfc:limewater', 50)], ['3x minecraft:bone_meal', Fluid.water()])
+```
+
+## Pumpkin Knapping
+- 1st argument: An item stack, the result
+- 2nd argument: A pattern
+
+### Extra Method
+- `.outsideSlotNotRequired()`: Sets the `outside_slot_required` property to false
+
+### Examples
+```js
+// get a pumpkin seed by removing a two by one area
+event.recipes.firmalife.pumpkin_knapping('minecraft:pumpkin_seed', ['X X', 'X X'])
+```
+
+## Oven
+- 1st argument: An [item stack provider](<wrappers#item-stack-provider>)
+- 2nd argument: An ingredient
+- 3rd argument: An integer, representing the duration of the recipe in ticks
+- 4th argument: A number, representing the temperature the recipes requires to complete
+
+### Example
+```js
+// Bake hardened andesite for 2000 ticks at 15℃ into andesite cobble 
+event.recipes.firmalife.oven('tfc:rock/cobble/andesite', 'tfc:rock/hardened/andesite', 2000, 15);
+```
+
+## Vat
+- 1st argument: A list of results containing:
+  - Up to one fluid stack
+  - Up to one [item stack provider](<wrappers#item-stack-provider>)
+- 2nd argument: A list of ingredients containing:
+  - Up to one [fluid stack ingredient](<wrappers#fluid-stack-ingredient>)
+  - Up to one item stack ignredient
+- *optional 3rd argument*: An integer, representing how long the recipe takes to process. Defaults to 600 ticks
+- *optional 4th argument*: A number, representing the temperature requires for the recipe to process. Defaults to 300℃
+
+### Example
+```js
+// Boil an oak log for 8000 ticks and get 30mB of water
+event.recipes.firmalife.vat(Fluid.water(30), 'minecraft:oak_log', 8000)
 ```
