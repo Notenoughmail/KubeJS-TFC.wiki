@@ -87,7 +87,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 ### Example
 ```js
 // work a bismuth bronze rod into a bronze ingot with an added modifier of 4000 heat and applying a bonus
-event.recipes.tfc.anvil(ItemStackProvider.of('tfc:metal/ingot/bronze', {type:'tfc:add_heat', temperature:4000)), 'tfc:metal/rod/bismuth_bronze', ['draw_not_last', 'shrink_any']).applyBonus()
+event.recipes.tfc.anvil(ItemStackProvider.of('tfc:metal/ingot/bronze', {type:'tfc:add_heat', temperature:4000}), 'tfc:metal/rod/bismuth_bronze', ['draw_not_last', 'shrink_any']).applyBonus()
 ```
 
 ## Barrel Instant Fluid
