@@ -139,7 +139,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 ### Example
 ```js
 // get 20mB of milk and 3 oak logs when 3 oak logs and 200mB of water are sealed together for 200 ticks
-event.recipes.tfc.barrel_sealed([Fluid.of('minecraft:milk', 20), '3x minecraft:iak_log'], [Fluid,of('minecraft:water', 200), 3x minecraft:oak_log'], 200)
+event.recipes.tfc.barrel_sealed([Fluid.of('minecraft:milk', 20), '3x minecraft:oak_log'], [Fluid,of('minecraft:water', 200), 3x minecraft:oak_log'], 200)
 ```
 
 ### Further Necessities
