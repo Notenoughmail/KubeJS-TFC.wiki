@@ -225,7 +225,7 @@ event.recipes.tfc.landslide('minecraft:dark_oak_log[axis=y]', 'minecraft:oak_log
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#heating)!
 
 - *optional 1st argument*: A list of either, a fluid result, an [item stack provider](<wrappers#item-stack-provider>), both, or neither
-- 2nd[^1] argument: An ingredient item
+- 2nd[^1] argument: An ingredient item. **Note: an [item heat](https://terrafirmacraft.github.io/Documentation/1.18.x/data/custom/#item-heats) must be defined in order for the provided ingredient to be usable in recipes**
 - 3rd[^2] argument: A number, representing the temperature above which this item will convert to its outputs
 
 [^1]: If the argument list is only two long (for instance when there is no result) this is the first argument
