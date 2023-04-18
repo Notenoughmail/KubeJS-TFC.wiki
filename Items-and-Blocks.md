@@ -227,7 +227,7 @@ This creates a new thin spike block
 - `.tipBox(number, number, number, number, number, number, boolean)`: The same as the default `.box(number, number, number, number, number. number, boolean)` but applies to the tip state
 - `.tipBox(number, number, number, number, number, number)`: The same as the default `.box(number, number, number, number, number, number)` but applies to the tip state
 
-This creates a new rock spike block builder
+This also inherits the methods of the default block builder
 
 ### Example
 ```js
