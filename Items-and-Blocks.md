@@ -114,13 +114,124 @@ event.create('my_javelin', 'tfc_javelin')
 
 # Custom Blocks
 - [Aqueduct](<#aqueduct>)
+- [Loose Rock](#loose-rock)
+- [Ground Cover](#ground-cover)
+- [Rock Spike](#rock-spike)
+- [Thin Spike](#thin-spike)
 
 ## Aqueduct
 This creates a new aqueduct block
 
+This inherits the methods of the default block 
+
 ### Example
 ```js
 event.create('my_aqueduct', 'tfc_aqueduct')
+```
+
+## Loose Rock
+This creates a new loose rock block with three states which can be changed by clicking the block with its item
+
+### Extra Methods
+- `.notAxisAligned()`: Rotates all the placed models by 45 degrees
+- `.collision()`: Enables collision for the block
+
+This also inherits the methods of the default block builder
+
+### Example
+```js
+event.create('my_loose_rock', 'tfc_loose_rock')
+```
+
+## Ground Cover
+This creates a new ground cover block
+
+### Extra Methods
+- `.ore()`: Sets the collision shape to that of TFC's ores
+- `.twig()`: Sets the collision shape to that of TFC's twigs and makes the block flammable
+- `.groundCoverModel(string)`: Sets the default model shape, defaults to 'boulder'. A list of available options:
+  - 'bismuthinite',
+  - 'bone',
+  - 'boulder',
+  - 'cassiterite',
+  - 'clam',
+  - 'dead_grass',
+  - 'driftwood',
+  - 'feather',
+  - 'flat',
+  - 'flint',
+  - 'ganerite',
+  - 'hematite',
+  - 'limonite',
+  - 'magnetite',
+  - 'malachite', 
+  - 'mollusk',
+  - 'mussel',
+  - 'native_copper',
+  - 'native_gold',
+  - 'native_silver',
+  - 'pebble',
+  - 'pinecone',
+  - 'rotten_flesh',
+  - 'rubble',
+  - 'seaweed',
+  - 'sphalerite',
+  - 'stick',
+  - 'tetrahedrite',
+  - 'twig', and
+  - anything added to [kubejs_tfc/models/block/groundcover](https://github.com/Notenoughmail/KubeJS-TFC/tree/main/src/main/resources/assets/kubejs_tfc/models/block/groundcover)
+- `.notAxisAligned()`: Rotates all the placed models by 45 degrees
+- `.collision()`: Enables collision for the block
+
+This also inherits the methods of the default block builder
+
+### Example
+```js
+event.create('my_ore_ground_cover', 'tfc_groundcover').ore().groundCoverModel('pebble').notAxisAligned()
+```
+
+## Rock Spike
+This creates a new rock spike block builder
+
+### Extra Methods
+- `.allowCycling()`: Allows the player to change the state of the block with an empty hand
+- `.cycleItem(string)`: Allows the player to toggle the state of the block with the specified item in hand
+- `.cycleTag(string)`: Allows the player to toggle the state of the block with the specified item tag in hand
+- `.dontUpdateWhenCycling()`: Makes it so block updates aren't emitted when the player changes the state.
+  - **Note: There may be unexpected issues regarding blocks randomly updating if this is used. This is available as cycling a rock spike to a smaller size would case the one above it to pop off. Observers still detect the player changing the state.**
+- `.middleBox(number, number, number, number, number, number, boolean)`: The same as the default `.box(number, number, number, number, number. number, boolean)` but applies to the middle state
+- `.middleBox(number, number, number, number, number, number)`: The same as the default `.box(number, number, number, number, number, number)` but applies to the middle state
+- `.tipBox(number, number, number, number, number, number, boolean)`: The same as the default `.box(number, number, number, number, number. number, boolean)` but applies to the tip state
+- `.tipBox(number, number, number, number, number, number)`: The same as the default `.box(number, number, number, number, number, number)` but applies to the tip state
+
+This also inherits the methods of the default block builder
+
+### Example
+```js
+event.create('my_rock_spike', 'tfc_rock_spike').cycleItem('minecraft:stick')
+```
+
+## Thin Spike
+This creates a new thin spike block
+
+### Extra Methods
+- `.drips()`: Makes it so the block will drip
+- `.dripChance(number)`: Sets the chance the block will drip each tick, defaults to 0.15
+- `.dripTemp(number)`: Sets the temperature which the environment must be above for the block to drip, defaults to 0
+- `.melts()`: Makes it so the block will melt, also makes it so the block random ticks
+- `.meltChance(number)`: Sets the chance the block will melt each random tick
+- `.meltTemp(number)`: Sets the temperature which the environment must be for the block to be able to melt, defaults to 4
+- `.dripParticle(string)`: Sets the particle which will drip from the block, defaults to 'minecraft:dripping_dripstone_water'
+- `.meltFluid(FluidStackJS)`: Sets the fluid stack which will be inserted into a fluid capable block below the block when it melts, defaults to 100mB of water
+- `.tipModel(string)`: Sets the model which the tip state will use
+- `.tipBox(number, number, number, number, number, number, boolean)`: The same as the default `.box(number, number, number, number, number. number, boolean)` but applies to the tip state
+- `.tipBox(number, number, number, number, number, number)`: The same as the default `.box(number, number, number, number, number, number)` but applies to the tip state
+
+This creates a new rock spike block builder
+
+### Example
+```js
+event.create('my_lava_spike', 'tfc_thin_spike').drips().dripTemp(-30).dripChance(0.5).dripParticle("falling_dripstone_lava").melts().meltFluid(Fluid.lava()).meltChance(0.24)
 ```
 
 # Added Tiers
