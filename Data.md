@@ -172,7 +172,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 - 5th argument: An item ingredient which defines the sheet items of the metal
 - *optional 6th argument:*: An integer which determines the tier of the metal, defaults to 0
 
-When you go to reference your metals, in alloy recipes or simply to add their textures, you will need to know the name of the metal, specifically the resource location. Using the terms from the textures subsection of the main page, <the metal namespace> will *always* be `kubejs_tfc` when using this method, and <the metal name> will be the fluid string with all non a-z0-9 characters replaced with underscores.
+When you go to reference your metals, in alloy recipes or simply to add their textures, you will need to know the name of the metal, specifically the resource location. Using the terms from the textures subsection of the main page, \<the metal namespace\> will *always* be `kubejs_tfc` when using this method, and \<the metal name\> will be the fluid string with all non a-z0-9 characters replaced with underscores.
 
 Using the example below, the metal will be `kubejs_tfc:minecraft_water`, and the texture location will be `kubejs_tfc:textures/block/metal/full/minecraft_water.png`
 
