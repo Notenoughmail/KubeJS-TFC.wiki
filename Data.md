@@ -14,7 +14,7 @@ In the `server.datapack.first`. `server.datapack.last`, `server.datapack.low_pri
 - [FirmaLife Greenhouses](<#greenhouses>)
 - [Beneath Nether Fertilizers](<#nether-fertilizers>)
 
-[1]: The difference between these is unclear, in testing I used `server.datapack.first` and things worked fine, so that is what is I will use here
+[1]: The difference between these is unclear, in testing I used `server.datapack.first` and things worked fine, so that is what is what will be used here
 
 # Damage Resistances
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/custom/#damage-resistances)!
