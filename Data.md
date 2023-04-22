@@ -176,7 +176,7 @@ When you go to reference your metals, in alloy recipes or simply to add their te
 
 Using the example below, the metal will be `kubejs_tfc:minecraft_water`, and the texture location will be `kubejs_tfc:textures/block/metal/full/minecraft_water.png`
 
-Alternatively put `settings.dataPackOutput = true` at the top of your script file and when entering the world or using `/reload` KubeJS will print the location of the virtual file, which can be used to determine the names as well, as well as its contents
+Alternatively put `settings.dataPackOutput = true` at the top of your script file and when entering the world or using `/reload` KubeJS will print the location of the virtual file, which can be used to determine the names as well, as well as its contents to the log
 
 ## Example
 ```js
