@@ -172,6 +172,12 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 - 5th argument: An item ingredient which defines the sheet items of the metal
 - *optional 6th argument:*: An integer which determines the tier of the metal, defaults to 0
 
+When you go to reference your metals, in alloy recipes or simply to add their textures, you will need to know the name of the metal, specifically the resource location. Using the terms from the textures subsection of the main page, <the metal namespace> will *always* be `kubejs_tfc` when using this method, and <the metal name> will be the fluid string with all non a-z0-9 characters replaced with underscores.
+
+Using the example below, the metal will be `kubejs_tfc:minecraft_water`, and the texture location will be `kubejs_tfc:textures/block/metal/full/minecraft_water.png`
+
+Alternatively put `settings.dataPackOutput = true` at the top of your script file and when entering the world or using `/reload` KubeJS will print the location of the virtual file, which can be used to determine the names as well, as well as its contents
+
 ## Example
 ```js
 // Makes water melt at 0℃, heat up slowly with iron ingots as the ingot item and gold ingots as the sheet item
