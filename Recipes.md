@@ -35,8 +35,9 @@ If you have [FirmaLife](https://www.curseforge.com/minecraft/mc-mods/firmalife) 
 
 KubeJS TFC also adds three type [wrappers](<wrappers>) for easier building of recipes, they will be linked in each recipe just like TFC's [Official Docs](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#heating) do. In addition the appropriate recipe page will be linked from each recipe.
 
-#### A Small Note
-In several places TFC will take ingredients of tool items. Noramlly when writing json recipes, this would be no problem, however due to the way KubeJS processes ingredient items, items with durability automatically have nbt attached to them specifying that their damage be 0. This can be stopped by using `Item.of()` and the `.ignoreNBT()` method.
+#### Some Helpful Notes
+- Have a look over TFC's [tags](https://terrafirmacraft.github.io/Documentation/1.18.x/data/tags/), in many places they are used to determine if an ingredient is allowed to perform the recipe or even go in the recipe's container. If you find you've made a recipe and it isn't working, check the linked list for any related tags.
+- In several places TFC will take ingredients of tool items. Noramlly when writing json recipes, this would be no problem, however due to the way KubeJS processes ingredient items, items with durability automatically have nbt attached to them specifying that their damage be 0. This can be stopped by using `Item.of()` and the `.ignoreNBT()` method.
 
 ## Alloy
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#alloy)!
