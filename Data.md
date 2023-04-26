@@ -101,7 +101,7 @@ onEvent('server.datapack.first', event => {
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/custom/#fuels)!
 
 - 1st argument: An item ingredient which the fuel values will apply to
-- 2nd argument: A number representing the temperature, in degrees Celsius, at which the ingredient will burn for
+- 2nd argument: A number representing the temperature (℃) at which the ingredient will burn for
 - 3rd argument: An integer representing the duration, in ticks, the ingredient will burn for
 
 ## Example
@@ -117,8 +117,8 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 
 - 1st argument: An item ingredient which the heat definition applies to
 - 2nd argument: A number which specifies how fast the item heats up relative to others
-- *optional 3rd argument*: A number which determines above which temperature(℃) the ingredient may be forged
-- *optional 4th argument*: A number which determines above which temperature(℃) the ingredient may be welded
+- *optional 3rd argument*: A number which determines above which temperature (℃) the ingredient may be forged
+- *optional 4th argument*: A number which determines above which temperature (℃) the ingredient may be welded
 
 ## Example
 ```js
@@ -166,7 +166,7 @@ onEvent('server.datapack.first', event => {
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/custom/#metals)!
 
 - 1st argument: A string representing the registry name of a fluid which the metal definition will apply to
-- 2nd argument: A number which determines the temperature(℃) at which the metal will melt at
+- 2nd argument: A number which determines the temperature (℃) at which the metal will melt at
 - 3rd argument: A number which specifies how fast the metal heats up relative to others
 - 4th argument: An item ingredient which defines the ingot items of the metal
 - 5th argument: An item ingredient which defines the sheet items of the metal
