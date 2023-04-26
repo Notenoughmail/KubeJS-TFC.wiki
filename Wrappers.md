@@ -137,10 +137,10 @@ Drinkable data is used in the [addTFCDrinkable](<data#drinkables>) method, it ex
 This accepts a [fluid stack ingredient](<#fluid-stack-ingredient>) and defines the fluid ingredient of the drinkable. The amount will be ignored.
 
 ### consumeChance
-This accepts a number and sets the chance a fluid block will be consumed, defaults to 0
+This accepts a number, in the range [0, 1], and sets the chance a fluid block will be consumed, defaults to 0
 
 ### thirst
-This accepts an integer and sets how much thirst is consumed per 25mB drank, defaults to 0
+This accepts an integer, in the range [0, 100], and sets how much thirst is consumed per 25mB drank, defaults to 0
 
 ### intoxication
 This accepts an integer and sets the number of ticks a player will be intoxicated for, per 25mB drank, defaults to 0
@@ -168,7 +168,7 @@ This accepts an integer and sets the number of ticks the effects will be apllied
 This accepts an integer and sets the level of the effect applied, defaults to 0
 
 ### chance
-This accepts a number and sets the chance the effect will be applied per 25mB drank, defaults to 1
+This accepts a number, in the range [0, 1], and sets the chance the effect will be applied per 25mB drank, defaults to 1
 
 ## Example
 ```js
@@ -181,7 +181,7 @@ Effectdata.type('minecraft:jump_boost').duration(200).amplifier(3).chance(0.01)
 ```
 
 # Food Item Data
-Food Item Data is used in the [addTFCFoodItem](<data#food-item>) method, it exist to ease working with the optional values associated with food items
+Food Item Data is used in the [addTFCFoodItem](<data#food-item>) method, it exists to ease working with the optional values associated with food items
 
 ## Methods
 ### of
@@ -190,14 +190,20 @@ This accepts an item ingredient and defines the ingredient which the food item d
 ### hunger
 This accepts an integer and defines how much hunger the ingredient restores, defaults to 4
 
+The player's full hunger bar is equal to 20
+
 ### saturation
 This accepts a number and defines how much saturation the ingredient restores, defaults to 0
 
 ### water
 This accepts a number and defines how much water the ingredient restores, defaults to 0
 
+The player's full water bar is equal to 100
+
 ### decayModifier
 This accepts a number and defines how quickly the ingredient decays, defaults to 1
+
+A higher value means a faster decay and shorter expiration time
 
 ### grain
 This accepts a number and defines how much of the grain nutrient the ingredient provides, defaults to 0
