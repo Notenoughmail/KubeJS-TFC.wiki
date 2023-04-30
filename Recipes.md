@@ -33,11 +33,18 @@ If you have [FirmaLife](https://www.curseforge.com/minecraft/mc-mods/firmalife) 
 - [Oven](#oven)
 - [Vat](#vat)
 
+if you have [TFc Rosia](https://legacy.curseforge.com/minecraft/mc-mods/tfc-rosia) installed, the following recipes are also supported
+- [Auto Quern](#auto-quern)
+- [Extruding Machine](#extruding-machine)
+- [Rolling Machine](#rolling-machine)
+
 KubeJS TFC also adds three type [wrappers](<wrappers>) for easier building of recipes, they will be linked in each recipe just like TFC's [Official Docs](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#heating) do. In addition the appropriate recipe page will be linked from each recipe.
 
 #### Some Helpful Notes
 - Have a look over TFC's [tags](https://terrafirmacraft.github.io/Documentation/1.18.x/data/tags/), in many places they are used to determine if an ingredient is allowed to perform the recipe or even go in the recipe's container. If you find you've made a recipe and it isn't working, check the linked list for any related tags.
 - In several places TFC will take ingredients of tool items. Noramlly when writing json recipes, this would be no problem, however due to the way KubeJS processes ingredient items, items with durability automatically have nbt attached to them specifying that their damage be 0. This can be stopped by using `Item.of()` and the `.ignoreNBT()` method.
+
+---
 
 ## Alloy
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#alloy)!
@@ -541,7 +548,7 @@ event.recipes.firmalife.oven('tfc:rock/cobble/andesite', 'tfc:rock/hardened/ande
   - Up to one [item stack provider](<wrappers#item-stack-provider>)
 - 2nd argument: A list of ingredients containing:
   - Up to one [fluid stack ingredient](<wrappers#fluid-stack-ingredient>)
-  - Up to one item stack ignredient
+  - Up to one item stack ingredient
 - *optional 3rd argument*: An integer, representing how long the recipe takes to process. Defaults to 600 ticks
 - *optional 4th argument*: A number, representing the temperature requires for the recipe to process. Defaults to 300℃
 
@@ -549,4 +556,34 @@ event.recipes.firmalife.oven('tfc:rock/cobble/andesite', 'tfc:rock/hardened/ande
 ```js
 // Boil an oak log for 8000 ticks and get 30mB of water
 event.recipes.firmalife.vat(Fluid.water(30), 'minecraft:oak_log', 8000)
+```
+
+## Auto Quern
+- 1st argument: An item stack, the result of the recipe
+- 2nd argument: An item ingredient
+
+### Example
+```js
+// Grind one bone meal into 3 bones
+event.recipes.rosia.auto_quern('3x minecraft:bone', 'minecraft:bone_meal')
+```
+
+## Extruding Machine
+- 1st argument: An [item stack provider](<wrappers#item-stack-provider>) representing the result of the recipe
+- 2nd argument: An item ingredient
+
+### Example
+```js
+// Extrude a bismuth ingot into a dirt block
+event.recipes.rosia.extruding_machine('minecraft:dirt', 'tfc:metal/ingot/bismuth')
+```
+
+## Rolling Machine
+- 1st argument: An [item stack provider](<wrappers#item-stack-provider>) representing the result of the recipe
+- 2nd argument: An item ingredient
+
+### Example
+```js
+// Roll a dirt block into 5 oak logs
+event.recipes.rosia.rolling_machine('5x minecraft:oak_log', 'minecraft:dirt')
 ```
