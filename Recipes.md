@@ -33,7 +33,7 @@ If you have [FirmaLife](https://www.curseforge.com/minecraft/mc-mods/firmalife) 
 - [Oven](#oven)
 - [Vat](#vat)
 
-if you have [TFc Rosia](https://legacy.curseforge.com/minecraft/mc-mods/tfc-rosia) installed, the following recipes are also supported
+if you have [TFC Rosia](https://legacy.curseforge.com/minecraft/mc-mods/tfc-rosia) installed, the following recipes are also supported
 - [Auto Quern](#auto-quern)
 - [Extruding Machine](#extruding-machine)
 - [Rolling Machine](#rolling-machine)
