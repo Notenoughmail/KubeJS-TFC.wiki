@@ -1,7 +1,9 @@
 KubeJS TFC allows users to easily write some of TFC's [custom data](https://terrafirmacraft.github.io/Documentation/1.18.x/data/custom/) types without having to directly write json files (or in their [scripts](https://wiki.latvian.dev/books/kubejs-legacy/page/datapack-load-events))
 
-In the `server.datapack.first`. `server.datapack.last`, `server.datapack.low_priority`, or the `server.datapack.high_priority`[1] events there are now methods for adding
-- [Damage Resistances](<#damage-resistances>)
+In the `server.datapack.first`, `server.datapack.last`, `server.datapack.low_priority`, or the `server.datapack.high_priority`[1] events there are now methods for adding
+- [Damage Resistances](<#damage-resistance>)
+  - [Items](<#item-damage-resistance>)
+  - [Entities](<#entity0damage-resistance>)
 - [Drinkables](<#drinkables>)
 - [Fertilizers](<#fertilizers>)
 - [Food Items](<#food-items>)
@@ -11,10 +13,12 @@ In the `server.datapack.first`. `server.datapack.last`, `server.datapack.low_pri
 - [Lamp Fuels](<#lamp-fuels>)
 - [Metals](<#metals>)
 - [Supports](<#supports>)
+- [Sluicing](<#sluicing>)
+- [Panning](<#panning>)
 - [FirmaLife Greenhouses](<#greenhouses>)
 - [Beneath Nether Fertilizers](<#nether-fertilizers>)
 
-[1]: The difference between these is unclear, in testing I used `server.datapack.first` and things worked fine, so that is what is what will be used here
+[1]: The difference between these is unclear, in testing I used `server.datapack.first` and things worked fine, so that's what will be used here
 
 # Damage Resistances
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/custom/#damage-resistances)!
@@ -31,7 +35,7 @@ TFC has two different types of damage resistance, item and entity
 
 ### Example
 ```js
-// Very high resistance against piercing, slightly weak against crushing
+// Gives diamond leggings very high resistance against piercing and a slight weakness against crushing
 onEvent('server.datapack.first', event => {
     event.addTFCItemDamageResistance('minecraft:diamond_leggings', 'p=1000000, c=-50')
 })
@@ -56,13 +60,29 @@ onEvent('server.datapack.first', event => {
 # Drinkables
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/custom/#drinkables)!
 
-- 1st argument: A [drinakble data](<wrappers#drinkable-data>), see the associated page for modifying values. If the default values are fine, a [fluid stack ingredient](<wrappers#fluid-stack-ingredient>) or a string representing the registry name of a fluid will be accepted
+- 1st argument: A [fluid ingredient](<wrappers#fluid-stack-ingredient>), the fluid(s) which this drinkable data will apply to
+- 2nd argument: A consumer with several methods:
+  - `consumeChance(number)`: Accepts a number, in the range [0, 1], and sets the chance a fluid block will be consumed, defaults to 0
+  - `thirst(integer)`: Accepts an integer, in the range [0, 100], and sets how much thirst is consumed per 25mB drank, defaults to 0
+  - `intoxication(integer)`: Accepts an integer, and sets the number of ticks a player will be intoxicated for, per 25mB drank, defaults to 0
+  - `effect`
+    - 1st argument: A string representing an effect that will be applied to the player when drinking. A full list of available effects can be attained by running the command `/kubejs dump_registry minecraft:mob_effect` in-game
+    - *optional 2nd argument*: A consumer with several methods:
+      - `duration(integer)`: Accepts an integer and sets the number of ticks the effects will be apllied for, defaults to 20
+      - `amplifier(integer)`: Accepts an integer and sets the level of the effect applied, defaults to 0
+      - `chance(number)`: Accepts a number, in the range [0, 1], and sets the chance the effect will be applied per 25mB drank, defaults to 1
 
 ## Example
 ```js
-// Makes spring water drinkable, see the drinkable data page for specifics on what the modifiers do
+// Makes spring water drinkable, with a consume chance of 0.5, giving 2 thirst, and applying the thirst and glowing effects
 onEvent('server.datapack.first', event => {
-    event.addTFCDrinkable(DrinkableData.of('tfc:spring_water').consumeChance(0.5).thirst(2).effects(Effectdata.type('minecraft:glowing').duration(10), 'tfc:thirst'))
+    event.addTFCDrinkable('tfc:spring_water', e => {
+        e.consumeChance(0.5)
+        e.thirst(2)
+        e.effect('minecraft:glowing', e => {
+            e.duration(10)
+        })
+       e.effect('tfc:thirst')
 })
 ```
 
@@ -87,13 +107,30 @@ onEvent('server.datapack.first', event => {
 # Food Items
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/custom/#food-items)!
 
-- 1st argument: A [food item data](<wrappers#food-item-data>), see the associated page for modifying values. If the default values are fine, an item ingredient will be accepted
+- 1st argument: An ingredient, the item(s) the which this food item data will apply to
+- 2nd argument: A consumer with several methods:
+  - `hunger(integer)`: Accepts an integer and defines how much hunger the ingredient restores, defaults to 4
+    - The player's full hunger bar is equal to 20
+  - `saturation(number)`: Accepts a number and defines how much saturation the ingredient restores, defaults to 0
+  - `water(number)`: Accepts a number and defines how much water the ingredient restores, defaults to 0
+    - The player's full water bar is equal to 100
+  - `decayModifier(number)`: Accepts a number and defines how quickly the ingredient decays, defaults to 1
+    - A higher value means a faster decay and shorter expiration time
+  - `grain(number)`: Accepts a number and defines how much of the grain nutrient the ingredient provides, defaults to 0
+  - `fruit(number)`: Accepts a number and defines how much of the fruit nutrient the ingredient provides, defaults to 0
+  - `vegetables(number)`: Accepts a number and defines how much of the vegetables nutrient the ingredient provides, defaults to 0
+  - `protein(number)`: Accepts a number and defines how much of the protein nutrient the ingredient provides, defaults to 0
+  - `dairy(number)`: Accepts a number and defines how much of the dairy nutrient the ingredient provides, defaults to 0
 
 ## Example
 ```js
-// Makes vanilla steak a TFC food item, see the food item data page for specifics on what the modifiers do
+// Makes vanilla steak a TFC food item, giving it 20 protein, 2 saturation, and 6 hunger
 onEvent('server.datapack.first', event => {
-    event.addTFCFoodItem(FoodItemData.of('minecraft:cooked_beef').protein(20).saturation(2).hunger(6))
+    event.addTFCFoodItem('minecraft:cooked_beef', e => {
+        e.protein(20)
+        e.saturation(2)
+        e.hunger(6)
+    })
 })
 ```
 
@@ -199,6 +236,38 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 // Makes cobblestone walls support 1 above them, 1 below them, and three horizontally away from them
 onEvent('server.datapack.first', event => {
     event.addTFCSupport('minecraft:cobblestone_wall', 1, 1, 3)
+})
+```
+
+# Sluicing
+See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/custom/#sluicing)!
+
+- 1st argument: An ingredient, matching the items that will go into the sluice
+- 2nd argument: A String, representing the location of the loot table to be used
+  - See the main page and its links for making loot tables, or take a look at [LootJS](https://www.curseforge.com/minecraft/mc-mods/lootjs)
+
+## Example
+```js
+// Associates dirt with the tfc:blocks/clay/loam loot table when sluiced
+onEvent('server.datapack.first', event => {
+    event.addTFCSluicing('minecraft:dirt', 'tfc:blocks/clay/loam')
+})
+```
+
+# Panning
+See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/custom/#panning)!
+
+- 1st argument: A [block ingredient](<wrappers#block-ingredient>), matching the blocks that will go into the pan
+- 2nd argument: A String, representing the location of the loot table to be used
+  - See the main page and its links for making loot tables, or take a look at [LootJS](https://www.curseforge.com/minecraft/mc-mods/lootjs)
+- 3rd argument: A string array, representing an array of model locations which will be iterated through and rendered as panning progresses. Must have at least one model, but may have as many as you wish
+  - **Note:** These models need to be added to the Forge Special Model Registry. If the models aren't working, see the main page and its instructions on adding them through the client config
+
+## Example
+```js
+// Associates dirt with the tfc:blocks/clay/loam loot table when panned and uses the full quartzite native gold and native gold result models
+onEvent('server.datapack.first', event => {
+    event.addTFCPanning('minecraft:dirt', 'tfc:blocks/clay/loam', 'tfc:item/pan/native_gold/quartzite_full', 'tfc:item/pan/native_gold/result')
 })
 ```
 
