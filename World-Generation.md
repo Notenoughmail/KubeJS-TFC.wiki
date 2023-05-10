@@ -10,7 +10,7 @@ In the `server.datapack.first`, `server.datapack.last`, `server.datapack.low_pri
 
 Have a look through some [examples](<#examples>) at the bottom of the page
 
-[1]: The difference between these is unclear, in testing I used s`erver.datapack.first` and things worked fine, so that's what will be used here
+[1]: The difference between these is unclear, in testing I used `server.datapack.first` and things worked fine, so that's what will be used here
 
 # Adding Features
 Much of TFC's world generation configuration is done through tags. Due to the way KubeJS handles tag events[2], normally there is no way to easily add features to TFC's tags through JS. Thus:
@@ -30,7 +30,7 @@ onEvent('server.datapack.first', event => {
 
 An example of using this will be provided with every example using the recommended tag
 
-[2]: KubeJS automatically generates tags events for Registry\<?>s, the problem is worldgen generation only has ResourceKey\<Registry<?>>s
+[2]: KubeJS automatically generates tags events for `Registry<?>`s, the problem is worldgen generation only has `ResourceKey<Registry<?>>`s
 
 # Geodes
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/worldgen/features/#geode)!
