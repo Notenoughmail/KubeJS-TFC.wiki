@@ -272,7 +272,7 @@ onEvent('server.datapack.first', event => {
 ```
 
 # Greenhouses
-[FirmaLife](https://www.curseforge.com/minecraft/mc-mods/firmalife)'s greenhouses are data-driven
+See the [main page](https://github.com/eerussianguy/firmalife/wiki/Datapack-Documentation#data)!
 
 - 1st argument: A [block ingredient](<wrappers#block-ingredient>) which determines which blocks are part of this greenhouse
 - 2nd argument: An integer representing the tier of the blocks defined
