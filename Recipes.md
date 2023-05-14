@@ -33,6 +33,8 @@ If you have [FirmaLife](https://www.curseforge.com/minecraft/mc-mods/firmalife) 
 - [Oven](#oven)
 - [Vat](#vat)
 
+Take a look through its [docs](https://github.com/eerussianguy/firmalife/wiki/Datapack-Documentation/#recipes)
+
 if you have [TFC Rosia](https://legacy.curseforge.com/minecraft/mc-mods/tfc-rosia) installed, the following recipes are also supported
 - [Auto Quern](#auto-quern)
 - [Extruding Machine](#extruding-machine)
@@ -551,6 +553,9 @@ event.recipes.firmalife.oven('tfc:rock/cobble/andesite', 'tfc:rock/hardened/ande
   - Up to one item stack ingredient
 - *optional 3rd argument*: An integer, representing how long the recipe takes to process. Defaults to 600 ticks
 - *optional 4th argument*: A number, representing the temperature requires for the recipe to process. Defaults to 300℃
+
+### Extra Methods
+- `.jar(object)`: An item stack. Only used for operations that produce `firmalife:fruity_fluid` in conjunction with the jarring station.
 
 ### Example
 ```js
