@@ -16,6 +16,7 @@ In the `server.datapack.first`, `server.datapack.last`, `server.datapack.low_pri
 - [Sluicing](<#sluicing>)
 - [Panning](<#panning>)
 - [FirmaLife Greenhouses](<#greenhouses>)
+- [FirmaLife Plantables](<#plantables>)
 - [Beneath Nether Fertilizers](<#nether-fertilizers>)
 
 [1]: The difference between these is unclear, in testing I used `server.datapack.first` and things worked fine, so that's what will be used here
@@ -282,6 +283,45 @@ See the [main page](https://github.com/eerussianguy/firmalife/wiki/Datapack-Docu
 // Makes green glass a tier 5 greenhouse block, the same as treated wood greenhouses
 onEvent('server.datapack.first', event => {
     event.addFLGreenhouse('minecraft:green_glass', 5)
+})
+```
+
+# Plantables
+See the [main page](https://github.com/eerussianguy/firmalife/wiki/Datapack-Documentation#data)!
+
+- 1st argument: An ingredient, specifying the seed to use
+- 2nd argument: A consumer with several methods
+  - `planter(string)`: Accepts a string and sets which planter type may be used, available options are: `quad`, `large`, `hanging`, `trellis`, `bonsai`, and `hydroponic`. Defaults to `quad`
+  - `tier(integer)`: Accepts an integer and sets the minimum tier [greenhouse](<#greenhouses>) needed, defaults to 0
+  - `stages(integer)`: Accepts an integer, should be one less than the number of textures the planter will cycle through as it grows. Does not need to be specified for `trellis` or `bonsai` planters
+    - As an example squash has 5 textures that it uses for growing, the stage number is 4
+  - `extraSeedChance(number)`: Accepts a number, in the range [0, 1], sets the chance of getting a second seed back, defaults to 0.5
+  - `seed(object)`: Accepts an item, sets the seed that will be returned when picked
+  - `crop(object)`: Accepts an item, sets the item that is guaranteed to be returned when picked
+  - `nitrogen()`: Sets the nutrient to `nitrogen`
+  - `phosphorous()`: Sets the nutrient to `phosphorous`
+  - `potassium()`: Sets the nutrient to `potassium`
+  - `texture(string...)`: Accepts an array of strings corresponding to the textures the planter uses. Rules vary depending on planter:
+    - For `large`, `quad`, `hydroponic`, and `hanging`: List the textures in order of growth
+    - For `trellis`: List the strings in the order: `growing`, `dry`, `flowering`, `fruiting`
+    - For `bonsai`: List the strings in the order: `fruiting`, `dry`, `flowering`, `branch`, `leaves`
+  - `specials(string...)`: Accepts an array of strings corresponding to extra textures the planter uses. Rules vary depending on planter:
+    - For `hanging`: Specify the fruit texture
+    - For everything else this method isn't needed
+
+## Example
+```js
+// Makes oak saplings plantable in bonsai planters in a greenhouse tier of 15 or more
+onEvent('server.datapack.first', event => {
+    event.addFLPlantable('minecraft:oak_sapling', e => {
+        e.planter('bonsai')
+        e.tier(15)
+        e.extraSeedChance(0.15)
+        e.seed('minecraft:oak_sapling')
+        e.crop('minecraft:oak_log')
+        e.phosphorous()
+        e.texture('minecraft:block/oak_sapling', 'minecraft:block/dead_bush', 'tfc:block/fruit_tree/cherry_sapling', 'tfc:block/fruit_tree/red_apple_sapling')
+    })
 })
 ```
 
