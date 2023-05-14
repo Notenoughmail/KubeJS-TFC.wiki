@@ -37,6 +37,7 @@ event.create('my_mold', 'tfc_mold')
 ### Extra Methods
 - `.capacity(int)`: Sets the capacity, in mB, of the mold. Defaults to 100
 - `.fluidTagAccept(string)`: Determines which fluids are allowed in the mold. Defaults to `tfc:usable_in_ingot_mold`
+- `.allowedInMoldTable()`: Allows the mold to be put into [Casting with Channels](https://www.curseforge.com/minecraft/mc-mods/tfc-casting-with-channels)' mold tables if the mod is installed. The model for the mold is not made automatically, but its path is `kubejs_tfc/models/item/` + the path of the regular mold
 
 ## Chisel
 Creates a new chisel item
