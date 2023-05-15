@@ -185,7 +185,7 @@ event.recieps.tfc.bloomery('minecraft:oak_log', Fluid.of('tfc:metal/bismuth_bron
 ## Casting
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#casting)!
 
-- 1st argument: An item stack, the result of the recipe
+- 1st argument: An [item stack provider](<wrappers#item-stack-provider>), the result of the recipe
 - 2nd argument: An item ingredient, this only matches the mold item itself
 - 3rd argument: A [fluid stack ingredient](<wrappers#fluid-stack-ingredient>)
 - *optional 4th argument*: A number, in the range [0, 1], representing the chance that the mold will break upon completion of this recipe
