@@ -121,3 +121,26 @@ Adds a `firmalife:pizza` modifier
 Adds a `firmalife:copy_dynamic_food` modifier
 #### emptyPan()
 Adds a `firmalife:empty_pan` modifier
+
+--
+
+If [Casting with Channels](https://www.curseforge.com/minecraft/mc-mods/tfc-casting-with-channels) is installed the following are also available
+#### conditional(consumer, consumer, *optional consumer*)
+Adds a `tfcchannelcasting:conditional` modifier
+
+The first consumer has several methods
+- `type(string)`: Sets the type of condition, may either be `has_trait` or `date_range`
+- `trait(string)`: Specifies the trait the conditional looks for, only applicable for the `has_trait` type
+- `minDay(integer)`: Sets the minimum day of the month the conditional looks for, only applicable for the `date_range` type
+- `maxDay(integer)`: Sets the maximum day of the month the conditional looks for, only applicable for the `date_range` type
+- `minMonth(integer)`: Sets the minimum month of the year the conditional looks for, only applicable for the `date_range` type
+- `maxMonth(integer)`: Sets the maximum month of the year the conditional looks for, only applicable for the `date_range` type
+
+The second consumer will accept any item stack provider modifiers, these will be applied to the item if the conditional passes
+
+The optional third consumer will accept any item stack provider modifiers, these will be applied to the item if the conditional fails
+
+#### setFoodData(consumer)
+Adds a `tfcchannelcasting:set_food_data` modifier
+
+Accepts a consumer with methods of the [food item data](<data#food-items>) consumer
