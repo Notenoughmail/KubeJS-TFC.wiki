@@ -10,6 +10,8 @@ In the `server.datapack.first`, `server.datapack.last`, `server.datapack.low_pri
 
 Have a look through some [examples](<#examples>) at the bottom of the page
 
+Additionally, there is a new startup event `rock_settings.register` which is used to add, remove, and modify rock layers in TFC's default world generation, the methods can be found [here](<#rock-layers>)
+
 [1]: The difference between these is unclear, in testing I used `server.datapack.first` and things worked fine, so that's what will be used here
 
 # Adding Features
@@ -293,3 +295,77 @@ A test vein in shale:
 ![vein_example_vein](https://github.com/Notenoughmail/KubeJS-TFC/assets/78008321/54df0c92-32ad-4ce3-893b-dfd0df187fa1)
 A test vein in gabbro:
 ![vein_example_vein_2](https://github.com/Notenoughmail/KubeJS-TFC/assets/78008321/48991af2-e062-4118-8f3f-573a3a26f489)
+
+# Rock Layers
+TFC's world is built around rock layers which can be modified through the modification of the `rock_layer_settings` property of TFC's [dimension source](https://terrafirmacraft.github.io/Documentation/1.18.x/worldgen/dimension/), KubeJS TFC allows you to add to, remove, or modify these values through the `rock_settings.register` startup event.
+
+**Note**: These will only apply to worlds which do not have a `data/minecraft/dimension/overworld.json` file in their applied datapacks, however their names can be referenced in the file just like TFC's defaults
+
+## Adding a Layer
+- 1st argument: The resource location of the rock layer you will be adding. Generally advised to use `kubejs` as the namespace as to not overwrite or be overwritten by another mod
+- 2nd argument: A consumer with several methods:
+  - `raw(string)`: Accepts a string representing the registry name of a block, sets the 'raw' block type for the rock layer
+  - `hardened(string)`: Accepts a string representing the registry name of a block, sets the 'hardened' block type for the rock layer
+  - `gravel(string)`: Accepts a string representing the registry name of a block, sets the 'gravel' block type for the rock layer
+  - `cobble(string)`: Accepts a string representing the registry name of a block, sets the 'cobble' block type for the rock layer
+  - `sand(string)`: Accepts a string representing the registry name of a block, sets the 'sand' block type for the rock layer
+  - `sandstone(string)`: Accepts a string representing the registry name of a block, sets the 'sandstone' block type for the rock layer
+  - `spike(string)`: Accepts a string representing the registry name of a block, sets the 'spike' block type for the rock layer. This value is optional
+    - **Note**: The provided block *must* be an instance of [RockSpikeBlock](https://github.com/Notenoughmail/KubeJS-TFC/wiki/Items-and-Blocks#rock-spike) or the game may crash due to lacking the required block states
+  - `loose(string)`: Accepts a string representing the registry name of a block, sets the 'loose' block type for the rock layer. This value is optional
+    - **Note**: The provided block *must* be an instance of [LooseRockBlock](https://github.com/Notenoughmail/KubeJS-TFC/wiki/Items-and-Blocks#loose-rock) or the game may crash due to lacking the required block states
+  - `top()`: Allows the rock layer to spawn on the top rock layer in the world
+  - `middle()`: Allows the rock layer to spawn on the middle rock layer in the world
+  - `bottom()`: Allows the rock layer to spawn on the bottom rock layer in the world
+  - `noWarnings()`: A utility method which will disable non-critical warnings about the rock layer
+
+### Example
+```js
+// Adds a default rock layer consisting of vanilla blocks and spawning only in the top rock layer of the world
+onEvent('rock_settings.register', event => {
+    event.addDefaultLayer('kubejs:my_rock_layer', rock => {
+         rock.raw('minecraft:stone')
+         rock.hardened('minecraft:deepslate')
+         rock.cobble('minecraft:cobblestone')
+         rock.gravel('minecraft:gravel')
+         rock.sand('minecraft:sand')
+         rock.sandstone('minecraft:sandstone')
+         rock.top()
+    })
+})
+```
+
+## Removing a Layer
+- 1st argument: The resource location of the rock layer you will be removing
+  - TFC's layers are `tfc:` + the name of the rock ('chert', 'conglomerate', etc.)
+
+**Note**: Only TFC's rock layers are guaranteed to be able to be removed; if an addon adds their own rock layer, depending on how late/early they do so, their layers may not be intercepted
+
+### Example
+```js
+// Removes the chert rock type from the list of available rock layers
+onEvent('rock_settings.register', event => {
+    event.removeDefaultLayer('tfc:chert')
+})
+```
+
+## Modifying a Layer
+- 1st argument: The resource location of the rock layer you will be modifying
+  - TFC's layer are `tfc:` + the name of the rock ('andesite', 'basalt', etc.)
+- 2nd argument: A consumer with the same methods as adding a layer and some additional methods:
+  - `top(boolean)`: Accepts a boolean, determines if the layer is allowed to generate in the top rock layer of the world or not
+  - `middle(boolean)`: Accepts a boolean, determines if the layer is allowed to generate in the middle rock layer of the world or not
+  - `bottom(boolean)`: Accepts a boolean, determines if the layer is allowed to generate in the bottom rock layer of the world or not
+
+**Note**: Only TFC's rock layers are guaranteed to be able to be modified; if an addon adds their own rock layer, depending on how late/early they do so, their layers may not be intercepted
+
+### Example
+```js
+// Modifies the dacite rock layer to have no spike blocks and pink sand as its sand block
+onEvent('rock_settings.register', event => {
+    event.modifyDefaultLayer('tfc:dacite', rock => {
+        rock.spike(null)
+        rock.sand('tfc:sand/pink')
+    })
+})
+```
