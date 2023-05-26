@@ -49,7 +49,7 @@ Ingredient.lacksTrait('tfc:preserved') // An item without the 'tfc:preserved' tr
 Ingredient.lacksTrait('tfc:wood_grilled', '#tfc:foods/cooked_meats') // A cooked meat without the 'tfc:wood_grilled' trait
 ```
 
-#Heatable
+# Heatable
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/ingredients/#heatable)!
 
 This specifies an ingredient which only accepts items if they are heatable and optionally within a temperature range
