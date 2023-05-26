@@ -6,6 +6,8 @@ KubeJS TFC provides the ability to make your own version of some of TFC's items 
 
 [Jump to tool/armor tiers](<#added-tiers>)
 
+[Jump to fluids](<#fluids>)
+
 # Custom Items
 - [Mold](<#mold>)
 - [Chisel](<#chisel>)
@@ -31,7 +33,7 @@ For the example below, the textures would be:
 
 ### Example
 ```js
-event.create('my_mold', 'tfc_mold')
+event.create('my_mold', 'tfc:mold')
 ```
 
 ### Extra Methods
@@ -48,7 +50,7 @@ The chisel is a tiered item, so all the properties which apply to swords, axes, 
 
 ### Example
 ```js
-event.create('my_chisel', 'tfc_chisel')
+event.create('my_chisel', 'tfc:chisel')
 ```
 
 ## Mace
@@ -58,7 +60,7 @@ The mace is a tiered item, so all the properties which apply to swords, axes, et
 
 ### Example
 ```js
-event.create('my_mace', 'tfc_mace')
+event.create('my_mace', 'tfc:mace')
 ```
 
 ## Propick
@@ -70,7 +72,7 @@ The propick is a tiered item, so all the properties which apply to swords, axes,
 
 ### Example
 ```js
-event.create('my_propick', 'tfc_propick')
+event.create('my_propick', 'tfc:propick')
 ```
 
 ## Scythe
@@ -80,7 +82,7 @@ The scythe is a tiered item, so all the properties which apply to swords, axes, 
 
 ### Example
 ```js
-event.create('my_scythe', 'tfc_scythe')
+event.create('my_scythe', 'tfc:scythe')
 ```
 
 ### Extra Method
@@ -95,7 +97,7 @@ The hoe is a tiered item, so all the properties which apply to swords, axes, etc
 
 ### Example
 ```js
-event.create('my_hoe', 'tfc_hoe')
+event.create('my_hoe', 'tfc:hoe')
 ```
 
 ## Javelin
@@ -113,7 +115,7 @@ For the example below the textures would be
 
 ### Example
 ```js
-event.create('my_javelin', 'tfc_javelin')
+event.create('my_javelin', 'tfc:javelin')
 ```
 
 # Custom Blocks
@@ -130,7 +132,7 @@ This inherits the methods of the default block
 
 ### Example
 ```js
-event.create('my_aqueduct', 'tfc_aqueduct')
+event.create('my_aqueduct', 'tfc:aqueduct')
 ```
 
 ## Loose Rock
@@ -144,7 +146,7 @@ This also inherits the methods of the default block builder
 
 ### Example
 ```js
-event.create('my_loose_rock', 'tfc_loose_rock')
+event.create('my_loose_rock', 'tfc:loose_rock')
 ```
 
 ## Ground Cover
@@ -191,7 +193,7 @@ This also inherits the methods of the default block builder
 
 ### Example
 ```js
-event.create('my_ore_ground_cover', 'tfc_groundcover').ore().groundCoverModel('pebble').notAxisAligned()
+event.create('my_ore_ground_cover', 'tfc:groundcover').ore().groundCoverModel('pebble').notAxisAligned()
 ```
 
 ## Rock Spike
@@ -212,7 +214,7 @@ This also inherits the methods of the default block builder
 
 ### Example
 ```js
-event.create('my_rock_spike', 'tfc_rock_spike').cycleItem('minecraft:stick')
+event.create('my_rock_spike', 'tfc:rock_spike').cycleItem('minecraft:stick')
 ```
 
 ## Thin Spike
@@ -235,7 +237,7 @@ This also inherits the methods of the default block builder
 
 ### Example
 ```js
-event.create('my_lava_spike', 'tfc_thin_spike').drips().dripTemp(-30).dripChance(0.5).dripParticle("falling_dripstone_lava").melts().meltFluid(Fluid.lava()).meltChance(0.24)
+event.create('my_lava_spike', 'tfc:thin_spike').drips().dripTemp(-30).dripChance(0.5).dripParticle("falling_dripstone_lava").melts().meltFluid(Fluid.lava()).meltChance(0.24)
 ```
 
 # Added Tiers
@@ -265,3 +267,21 @@ KubeJS TFC also adds predefined tool and armor tiers for your use
 - black_steel
 - blue_steel
 - red_steel
+
+# Fluids
+KubeJS TFC adds a couple of methods to liquid builders relating to their in-world LiquidBlock
+
+- `hotWaterBlock()`: Sets the fluid builder's fluid block to a HotWaterBlock, the fluid block used for spring water
+- `bubbleParticle(string)`: Accepts a string representing the registry location of a particle, sets the 'bubble' particle of the liquid's block, defaults to `minecraft:bubble`
+- `steamParticle(string)`: Accepts a string representing the registry location of a particle, sets the 'steam particle' of the liquid's block, defaults to `tfc:steam`
+- `setHealAmount(number)`: Accepts a number, sets the amount of half hearts the living entity is healed by when in the liquid, defaults to `0.08`
+- `noBubbles()`: Makes it so the liquid block doesn't give off 'bubble' particles
+- `noSteam()`: Makes it so the liquid block doesn't give off 'steam' particles
+
+## Example
+```js
+// Makes a new fluid that heals entities in it at around twice as quick as vanilla spring water
+onEvent('fluid.registry', event => {
+     event.create('my_healing_fluid').hotWaterBlock().setHealAmount(0.15)
+})
+```
