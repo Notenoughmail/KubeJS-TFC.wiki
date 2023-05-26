@@ -18,7 +18,7 @@ This specifies an ingredient which only accepts food items if they are not rotte
 
 ## Examples
 ```js
-Ingredient.notRotten() // Any non-rotten items
+Ingredient.notRotten() // 1 non-rotten item
 Ingredient.notRotten('5x #tfc:foods/fruits') // 1 non-rotten fruit
 Ingredient.notRotten('#tfc:foods/fruits').withCount(3) // 3 non-rotten fruits
 ```
