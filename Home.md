@@ -6,3 +6,4 @@ Welcome to the KubeJS-TFC wiki!
 - [Data](<Data>)
 - [World Generation](<World Generation>)
 - [Wrappers](<Wrappers>)
+- [Ingredient](<Ingredients>)
