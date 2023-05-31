@@ -17,6 +17,8 @@ Additionally, there is a new startup event `rock_settings.register` which is use
 # Adding Features
 Much of TFC's world generation configuration is done through tags. in the `tags.worldgen.placed_feature` server event features will have to added to their respective tags, in each example this will be done with the appropriate tag for the feature
 
+A full list of available tags is also available [here](https://terrafirmacraft.github.io/Documentation/1.18.x/worldgen/tags/#placed-feature-tags)
+
 # Geodes
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/worldgen/features/#geode)!
 
