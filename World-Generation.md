@@ -1,7 +1,7 @@
 KubeJS TFC allows users to easily build some of TFC's world generation [features](https://terrafirmacraft.github.io/Documentation/1.18.x/worldgen/features/)
 
 In the `server.datapack.first`, `server.datapack.last`, `server.datapack.low_priority`, or the `server.datapack.high_priority`[1] events there are now methods for
-- [Adding Features to TFC's World](<#adding-deatures>)
+- [Adding Features to TFC's World](<#adding-features>)
 - [Geodes](<#geodes>)
 - [Boulders](<#boulders>)
 - [Thin Spikes](<#thin-spikes>)
@@ -15,24 +15,7 @@ Additionally, there is a new startup event `rock_settings.register` which is use
 [1]: The difference between these is unclear, in testing I used `server.datapack.first` and things worked fine, so that's what will be used here
 
 # Adding Features
-Much of TFC's world generation configuration is done through tags. Due to the way KubeJS handles tag events[2], normally there is no way to easily add features to TFC's tags through JS. Thus:
-
-## addFeaturesToTFCWorld
-- 1st argument: A string, the tfc-specific placed feature tag the features are to be added to. For instance the tag `tfc:worldgen/placed_feature/in_biome/veins` would become just `in_biome/veins`
-- 2nd argument: A string array, the names of features that will be added to the specified tag. When adding features made through JS, the name will be `kubejs_tfc:` + the feature's name
-
-Only use this method once for each tag
-
-### Example
-```js
-onEvent('server.datapack.first', event => {
-    event.addFeaturesToTFCWorld('in_biome/veins', 'kubejs_tfc:geode_test', 'kubejs_tfc:vein_test')
-})
-```
-
-An example of using this will be provided with every example using the recommended tag
-
-[2]: KubeJS automatically generates tags events for `Registry<?>`s, the problem is worldgen generation only has `ResourceKey<Registry<?>>`s
+Much of TFC's world generation configuration is done through tags. in the `tags.worldgen.placed_feature` server event features will have to added to their respective tags, in each example this will be done with the appropriate tag for the feature
 
 # Geodes
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/worldgen/features/#geode)!
@@ -70,7 +53,9 @@ onEvent('server.datapack.first', event => {
              }
         })
     })
-    event.addFeaturesToTFCWorld('in_biome/veins', 'kubejs_tfc:geode_test')
+})
+onEvent('tags.worldgen.placed_feature', event => {
+    event.add('tfc:in_biome.veins', 'kubejs_tfc:geode_test')
 })
 ```
 
@@ -100,7 +85,9 @@ onEvent('server.datapack.first', event => {
             e.flatness(0.4)
        })
     })
-    event.addFeaturesToTFCWorld('feature/boulders', 'kubejs_tfc:boulder_test')
+})
+onEvent('tags.worldgen.placed_feature', event => {
+    event.add('tfc:feature/boulders', 'kubejs:tfc:boulder_test')
 })
 ```
 
@@ -143,7 +130,9 @@ onEvent('server.datapack.first', event => {
             }
         })
     })
-    event.addFeaturesToTFCWorld('in_biome/underground_decoration', 'kubejs_tfc:thin_spike_test')
+})
+onEvent('tags.worldgen.placed_feature', event => {
+    event.add('tfc:in_biome/underground_decoration', 'kubejs_tfc:thin_spike_test')
 })
 ```
 
@@ -205,7 +194,9 @@ onEvent('server.datapack.first', event => {
             e.replace('tfc:rock/raw/dacite').with('minecraft:copper_block')
         })
     })
-    event.addFeaturesToTFCWorld('in_biome/veins', 'kubejs_tfc:geode_test', 'kubejs_tfc:vein_test')
+})
+onEvent('tags.worldgen.placed_feature', event => {
+    event.add('tfc:in_biome/veins', 'kubejs_tfc:vein_test')
 })
 ```
 [3]: see [custom loose rocks](https://github.com/Notenoughmail/KubeJS-TFC/wiki/Items-and-Blocks#loose-rock)
@@ -283,6 +274,8 @@ Adds any arbitrary placement modifier
 Accepts either a json object, which will be treated as a placement modifier; a string, which will be treated as a placement modifier with the type specified by the given string; or a list containing json objects or strings, which will be individually processed
 
 # Examples
+Please note these features are added to to the world using an outdated method of tagging, for how it should actually be done please refer to [Adding Features](#adding-features) above
+
 The test boulder:
 ![boulder_example](https://github.com/Notenoughmail/KubeJS-TFC/assets/78008321/a7c8f261-5b42-4d83-8265-30e5ff6b7abc)
 The test geode:
