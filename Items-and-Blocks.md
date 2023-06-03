@@ -16,6 +16,7 @@ KubeJS TFC provides the ability to make your own version of some of TFC's items 
 - [Scythe](<#scythe>)
 - [Hoe](<#hoe>)
 - [Javelin](<#javelin>)
+- [Fluid Container](<#fluid-container>)
 
 #### New Method
 KubeJS TFC also adds the `.useTFCDamageCalculation()` method to all tools, this makes it so the tier's attack damage bonus is [multiplicative](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/1.18.x/src/main/java/net/dries007/tfc/common/items/ToolItem.java#L26-L30) instead of additive. Use this after all other methods
@@ -37,8 +38,8 @@ event.create('my_mold', 'tfc:mold')
 ```
 
 ### Extra Methods
-- `.capacity(int)`: Sets the capacity, in mB, of the mold. Defaults to 100
-- `.fluidTagAccept(string)`: Determines which fluids are allowed in the mold. Defaults to `tfc:usable_in_ingot_mold`
+- `.capacity(integer)`: Accepts an integer, sets the capacity, in mB, of the mold. Defaults to 100
+- `.fluidTagAccept(string)`: Accepts a string, determines which fluids are allowed in the mold. Defaults to `tfc:usable_in_ingot_mold`
 - `.allowedInMoldTable()`: Allows the mold to be put into [Casting with Channels](https://www.curseforge.com/minecraft/mc-mods/tfc-casting-with-channels)' mold tables if the mod is installed. The model for the mold is not made automatically, but its path is `kubejs_tfc/models/item/` + the path of the regular mold
 
 ## Chisel
@@ -118,12 +119,38 @@ For the example below the textures would be
 event.create('my_javelin', 'tfc:javelin')
 ```
 
+## Fluid Container
+This creates a new fluid container item.
+
+This item requires two textures to function properly
+- item/`name`: This is the base texture
+- item/`name` + _overlay: This is the overlay texture, it defines where the contained fluid will be shown on the item's sprite
+
+For the example below the textures would be
+- kubejs/textures/item/my_container.png
+- kubejs/textures/item/my_container_overlay.png
+
+### Example
+```js
+event.create('my_container', 'tfc:fluid_container')
+```
+
+### Extra Methods
+- `.capacity(integer)`: Accepts an integer, sets the capacity, in mB, of the item. Defaults to 100
+- `.canPlaceLiquid(boolean)`: Accepts a boolean, determines if the item can place liquids in the world. Defaults to false
+- `.canPlaceLiquidSource(boolean)`: Accepts a boolean, determines if the item can place liquid source blocks in the world. Defaults to false
+- `.fluidTagAccept(string)`: Accepts a string, determines which fluids are allowed in the item. Defaults to `tfc:usable_in_jug`
+- `.filledDisplayName(string)`: Accepts a string, sets the display name of the item's filled state. Defaults to `%s ` + the default filled name
+  - **Note**: the `%s` represents where in the name the contained fluid should appear. In the above example the default would give 'Whiskey My Container', but putting `My %s Container` in this method would give 'My Whiskey Container'
+
 # Custom Blocks
 - [Aqueduct](<#aqueduct>)
 - [Loose Rock](#loose-rock)
 - [Ground Cover](#ground-cover)
 - [Rock Spike](#rock-spike)
 - [Thin Spike](#thin-spike)
+- [Moss Spreading Blocks](<#moss-spreading-blocks>)
+- [Moss Growing Blocks](<#moss-growing-blocks>)
 
 ## Aqueduct
 This creates a new aqueduct block
@@ -238,6 +265,101 @@ This also inherits the methods of the default block builder
 ### Example
 ```js
 event.create('my_lava_spike', 'tfc:thin_spike').drips().dripTemp(-30).dripChance(0.5).dripParticle("falling_dripstone_lava").melts().meltFluid(Fluid.lava()).meltChance(0.24)
+```
+
+## Moss Spreading Blocks
+TFC has blocks which can spread moss to moss [growing](<#moss-growing-blocks>) blocks
+
+There are four types of moss spreading blocks: full block, stair, slab, and wall
+
+These are effected by TFC's mossy spreading configs
+
+### Examples
+```js
+event.create('my_moss_spreading_block', 'tfc:moss_spreading_block')
+event.create('my_moss_spreading_stair', 'tfc:moss_spreading_stair')
+event.create('my_moss_spreading_slab', 'tfc:moss_spreading_slab')
+event.create('my_moss_spreading_wall', 'tfc:moss_spreading_wall')
+```
+
+## Moss Growing Blocks
+TFC has blocks which can have moss spread onto them from moss [spreading](<#moss-spreading-blocks>) blocks
+
+There are four type of moss spreading blocks: full block, stair, slab, and wall
+
+**Note**: The ☕ Emoji indicate a reference to a Java class, see [KubeJS' Java Reflection](https://wiki.latvian.dev/books/kubejs-legacy/page/reflection-java-access) page
+
+### Full block
+This has two methods
+- `.mossyBlock(string)`: Accepts a string, sets the block this block will convert to when 'mossed'
+- `.mossyConversion(callback)`: Accepts a [Moss Growing Callback](<#moss-growing-callback>), sets the callback used when trying to convert to the mossy block
+  - Defaults to `(container, needsWater) => (!needsWater || ☕FluidHelpers.isSame(container.minecraftLevel.getFluidState(container.pos.above()), ☕Fluids.WATER))`
+
+#### Example
+```js
+event.create('my_moss_growing_block', 'tfc:moss_growing_block').mossBlock('kubejs:my_moss_spreading_block')
+```
+
+### Stair
+This has two methods
+- `.mossyStair(string)`: Accetps a string, sets the block this block will convert to when 'mossed'. Defaults to oak stairs
+  - **Note**: The provided block *must* be a stair block
+- `.mossyConversion(callback)`: Accepts a [Moss Growing Callback](<#moss-growing-callback>), sets the callback used when trying to convert to the mossy block
+  - Defautls to `(container, needsWater) => (!needsWater || ☕FluidHelpers.isSame(container.minecraftLevel.getFluidState(container.pos), ☕Fluids.WATER))`
+
+#### Example
+```js
+event.create('my_moss_growing_stair', 'tfc:moss_growing_stair').mossyStair('kubejs:my_moss_spreading_stair')
+```
+
+### Slab
+This has four methods
+- `.mossySlab(string)`: Accepts a string, sets the block this block will convert to when 'mossed', Defaults to oak slabs
+  - **Note**: The provided block *must* be a slab block
+- `.mossyConversionFull(callback)`: Accepts a [Moss Growing Callback](<#moss-growing-callback>), sets the callback used when trying to convert to the mossy block when in the 'double' state
+  - Defaults to `(container, needsWater) => (!needsWater || ☕FluidHelpers.isSame(container.minecraftLevel.getFluidState(container.pos.above()), ☕Fluids.WATER))`
+- `.mossyConversionHalf(callback)`: Accepts a [Moss Growing Callback](<#moss-growing-callback>), sets the callback used when trying to convert to the mossy block when in the 'top' or 'bottom' state
+  - Defaults to `(container, needsWater) => (!needsWater || ☕FluidHelpers.isSame(container.minecraftLevel.getFluidState(container.pos), ☕Fluids.WATER))`
+- `.mossyConversion(callback)`: Accepts a [Moss Growing Callback](<#moss-growing-callback>), sets the callback used when trying to convert to the mossy block when in the 'top', 'bottom', or 'double' state
+
+#### Example
+```js
+event.create('my_moss_growing_slab', 'tfc:moss_growing_slab').mossySlab('kubejs:my_moss_spreading_slab')
+```
+
+### Wall
+This has two methods
+- `.mossyWall(string)`: Accepts a string, sets the block this block will convert to when 'mossed', Defaults to cobblestone walls
+  - **Note**: The provided block *must* be a wall block
+- `.mossyConversion(callback)`: Accepts a [Moss Growing Callback](<#moss-growing-callback>), sets the callback used when trying to convert to the mossy block
+  - Defaults to `(container, needsWater) -> (!needsWater || ☕FluidHelpers.isSame(container.minecraftLevel.getFluidState(container.pos), ☕Fluids.WATER))`
+
+#### Example
+```js
+event.create('my_moss_growing_wall', 'tfc:moss_growing_wall').mossyWall('kubejs:my_moss_spreading_wall')
+```
+
+### Moss Growing Callback
+This is used when determining if a block should convert to its mossy variant and returns a boolean which determines if the block should convert
+
+You are given two variables: a block container, and a boolean which is always true called 'needsWater'
+
+[ProbeJS](https://www.curseforge.com/minecraft/mc-mods/probejs) is strongly encouraged when using this
+
+#### Examples
+```js
+// Returns true if the block's y value is greater than 60
+(container, needsWater) => {
+    return container.pos.y > 60;
+})
+// Returns true if it is night
+(container, needsWater) => {
+    return container.minecraftLevel.isNight();
+})
+// Returns true if the block is not receiving a redstone signal
+(container, needsWater) => {
+    return container.minecraftLevel.getBestNeighborSignal(container.pos) == 0;
+})
 ```
 
 # Added Tiers
