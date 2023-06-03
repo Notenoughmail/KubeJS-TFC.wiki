@@ -13,7 +13,7 @@ A block ingredient is made up of a list of strings representing a block, or if p
 ## Method
 Block ingredients only have one method available:
 ### Of
-This accepts a list of strings and creates a block ingredient
+This accepts a list of strings or regular expressions and creates a block ingredient
 ```js
 // returns block ingredient which accepts either an oak log or a dark oak log
 BlockIngredient.of(['minecraft:oak_log', 'minecraft:dark_oak_sapling'])
@@ -30,7 +30,7 @@ A fluid stack ingredient is a list of strings representing a fluid, or if prepen
 
 ## Methods
 ### Of
-This accepts a list of strings and optionally an integer and creates a fluid stack ingredient
+This accepts a list of strings or regular expressions and optionally an integer and creates a fluid stack ingredient
 ```js
 // returns fluid stack ingredient which represents 1000mB of light blue dye
 FluidStackIngredient.of('tfc:light_blue_dye')
