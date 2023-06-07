@@ -179,7 +179,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 ### Example
 ```js
 // 2mB of bismuth bronze becomes an oak log when catalyzed by a bucket for 20 ticks
-event.recieps.tfc.bloomery('minecraft:oak_log', Fluid.of('tfc:metal/bismuth_bronze', 2), 'minecraft:bucket', 20)
+event.recipes.tfc.bloomery('minecraft:oak_log', Fluid.of('tfc:metal/bismuth_bronze', 2), 'minecraft:bucket', 20)
 ```
 
 ## Casting
