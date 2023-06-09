@@ -37,7 +37,7 @@ onEvent('server.datapack.first', event => {
     event.buildTFCGeode('geode_test', e => {
         e.outer('minecraft:oak_log[axis=z]')
         e.middle('tfc:rock/hardened/basalt')
-        e.inner('6x tfc:rock/raw/quartzite', 'minecraft:cut_copper'
+        e.inner('6x tfc:rock/raw/quartzite', 'minecraft:cut_copper')
     }, e => {
         e.tfcBiome()
         e.rarityFilter(500)
