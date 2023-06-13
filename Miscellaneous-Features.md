@@ -23,7 +23,7 @@ This is available through a new startup event, `tfc.limit_container_size`, with 
     - large
     - very_large
     - huge
-- *optional 3rd argument*: An integer array, representing the specific indexes of the container's slots which should be limited, defaults to all slots in the container
+- *optional 3rd argument*: An integer array, representing the specific range of indexes of the container's slots which should be limited, defaults to all slots in the container
   - This will accept any multiple of 2 number of integers (i.e. {0, 2} or {1, 3, 5, 7})
 
 ## Examples
