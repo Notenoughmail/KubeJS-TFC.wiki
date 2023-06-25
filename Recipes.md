@@ -382,10 +382,26 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 
 ### Example
 ```js
-// Craft a hammer, and two copper ingots together to get a copper double ingot whose temperature is defined by the first copper ingot
-event.recipes.tfc.advanced_shapeless_crafting(ItemProvider.of('tfc:metal/double_ingot/copper', [
-  '2x tfc:metal/ingot/copper',
-  Item.of('#tfc:hammers').ignoreNBT()
+// Craft a knife, two fruits, and three breads together to get a vanilla porkchop
+// For the purposes of this example assume the porkchop has a food definition with type 'dynamic'
+// And that the recipe is also wrapped in a damage inputs shapeless recipe so the knife is damaged
+event.recipes.tfc.advanced_shapeless_crafting(ItemProvider.of('minecraft:porkchop').meal(food => {
+    // Sets the base food for the object
+    food.protein(2)
+    food.hunger(3)
+}, portion => {
+    // Sets the additional nutrient/water/saturation for the fruits
+    portion.ingredient('#tfc:foods/fruits')
+    portion.waterModifier(0)
+    portion.nutrientModifier(0.8)
+}, portion => {
+    // Sets the additional nutrient/water/saturation for the rest of the items
+    portion.nutrientModifier(0.6)
+    portion.saturationModifier(1.1)
+}), [
+    '2x #tfc:foods/fruits',
+    '3x tfc:foods/breads'
+    '#tfc:knives'
 ])
 ```
 
