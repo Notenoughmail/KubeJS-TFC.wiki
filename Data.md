@@ -110,6 +110,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 
 - 1st argument: An ingredient, the item(s) the which this food item data will apply to
 - 2nd argument: A consumer with several methods:
+  - `type(sting)`: Accepts either `dynamic` or `dynamic_bowl`, if either of those are provided the values below will be ignored. This is primarily used for meals, see the dynamic foods note [here](https://terrafirmacraft.github.io/Documentation/1.18.x/data/custom/#food-items)
   - `hunger(integer)`: Accepts an integer and defines how much hunger the ingredient restores, defaults to 4
     - The player's full hunger bar is equal to 20
   - `saturation(number)`: Accepts a number and defines how much saturation the ingredient restores, defaults to 0
