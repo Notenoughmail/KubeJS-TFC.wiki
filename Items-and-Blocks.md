@@ -151,6 +151,7 @@ event.create('my_container', 'tfc:fluid_container')
 - [Thin Spike](#thin-spike)
 - [Moss Spreading Blocks](<#moss-spreading-blocks>)
 - [Moss Growing Blocks](<#moss-growing-blocks>)
+- [Raw Rocks](<#raw-rocks>)
 
 ## Aqueduct
 This creates a new aqueduct block
@@ -342,7 +343,7 @@ event.create('my_moss_growing_wall', 'tfc:moss_growing_wall').mossyWall('kubejs:
 ### Moss Growing Callback
 This is used when determining if a block should convert to its mossy variant and returns a boolean which determines if the block should convert
 
-You are given two variables: a block container, and a boolean which is always true called 'needsWater'
+You are given two variables: a block container, and a boolean which is always true (in default TFC) called 'needsWater'
 
 [ProbeJS](https://www.curseforge.com/minecraft/mc-mods/probejs) is strongly encouraged when using this
 
@@ -351,15 +352,27 @@ You are given two variables: a block container, and a boolean which is always tr
 // Returns true if the block's y value is greater than 60
 (container, needsWater) => {
     return container.pos.y > 60;
-})
+}
 // Returns true if it is night
 (container, needsWater) => {
     return container.minecraftLevel.isNight();
-})
+}
 // Returns true if the block is not receiving a redstone signal
 (container, needsWater) => {
     return container.minecraftLevel.getBestNeighborSignal(container.pos) == 0;
-})
+}
+```
+
+## Raw Rocks
+This is a simple block which emits gravel-like particles when not supported and the `naturallySupported` property is false. TFC uses this for its raw and hardened stones
+
+### Extra Method
+- `.naturallySupported(boolean)`: Sets the `naturallySupported` property, defaults to false
+
+### Examples
+```js
+event.create('my_raw_rock', 'tfc:raw_rock')
+event.create('my_hardened_rock', 'tfc:raw_rock').naturallySupported(true)
 ```
 
 # Added Tiers
