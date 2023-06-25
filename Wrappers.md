@@ -93,6 +93,31 @@ Adds a [copy forging bonus](https://terrafirmacraft.github.io/Documentation/1.18
 Adds a [copy heat](https://terrafirmacraft.github.io/Documentation/1.18.x/data/item-stack-modifiers/#copy-heat) modifier
 #### copyInput()
 Adds a [copy input](https://terrafirmacraft.github.io/Documentation/1.18.x/data/item-stack-modifiers/#copy-input) modifier, recommended if using an empty item stack
+#### meal(consumer, *optional consumer...*)
+Adds a [meal](https://terrafirmacraft.github.io/Documentation/1.18.x/data/item-stack-modifiers/#meal) modifier, used for defining the food values of `dynamic` and `dynamic_bowl` food definitions
+
+The first argument is a consumer and is the same as the one used to define a [food item](https://github.com/Notenoughmail/KubeJS-TFC/wiki/Data#food-items), however the available methods are here for convenience
+- `hunger(integer)`: Accepts an integer and defines how much hunger the ingredient restores, defaults to 4
+  - The player's full hunger bar is equal to 20
+- `saturation(number)`: Accepts a number and defines how much saturation the ingredient restores, defaults to 0
+- `water(number)`: Accepts a number and defines how much water the ingredient restores, defaults to 0
+  - The player's full water bar is equal to 100
+- `decayModifier(number)`: Accepts a number and defines how quickly the ingredient decays, defaults to 1
+  - A higher value means a faster decay and shorter expiration time
+- `grain(number)`: Accepts a number and defines how much of the grain nutrient the ingredient provides, defaults to 0
+- `fruit(number)`: Accepts a number and defines how much of the fruit nutrient the ingredient provides, defaults to 0
+- `vegetables(number)`: Accepts a number and defines how much of the vegetables nutrient the ingredient provides, defaults to 0
+- `protein(number)`: Accepts a number and defines how much of the protein nutrient the ingredient provides, defaults to 0
+- `dairy(number)`: Accepts a number and defines how much of the dairy nutrient the ingredient provides, defaults to 0
+
+The second argument is an optional array of portion consumers which have four optional methods available
+- `ingredient(ingredient)`: Accepts an ingredient, sets the ingredient to be used for this portion, if not specified this will match all foods
+- `nutrientModifier(number)`: Accepts a number and multiplies the nutrition from the food of this portion, defaults to 1.0
+- `waterModifier(number)`: Accepts a number and multiples the water from the food of this portion, defaults to 1.0
+- `saturationModifier(number)`: Accepts a number and multiples the saturation from the food of this portion, defaults to 1.0
+
+For an example of usage see the advanced shapeless crafting recipe [example](https://github.com/Notenoughmail/KubeJS-TFC/wiki/Recipes#advanced-shapeless-crafting)
+
 #### dyeLeather(string)
 Adds a `tfc:dye_leather` modifier with the color defined by the string provided, must match a dye color (red, cyan, etc.)
 #### emptyBowl()
