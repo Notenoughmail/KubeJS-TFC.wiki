@@ -67,6 +67,8 @@ event.recipes.tfc.alloy('tfc:steel', [
 ])
 ```
 
+In order to use a custom metal as an output, a metal needs to be defined, see [here](https://github.com/Notenoughmail/KubeJS-TFC/wiki/Data#metals) for how to do so.
+
 ## Anvil Welding
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#anvil-welding)
 
