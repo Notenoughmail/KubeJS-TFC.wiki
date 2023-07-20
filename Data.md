@@ -223,6 +223,14 @@ Alternatively put `settings.dataPackOutput = true` at the top of your script fil
 onEvent('server.datapack.first', event => {
     event.addTFCMetal('minecraft:water', 0, 50, 'minecraft:iron_ingot', 'minecraft:gold_ingot')
 })
+
+// An example of referring to the metal
+onEvent('recipes', event => {
+    event.recipes.tfc.alloy('kubejs_tfc:minecraft_water', [
+        ['tfc:zinc', 0.5, 0.5],
+        ['tfc:bronze', 0.5, 0.5]
+    ])
+})
 ```
 
 # Supports
