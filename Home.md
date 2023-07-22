@@ -8,3 +8,4 @@ Welcome to the KubeJS-TFC wiki!
 - [Wrappers](<Wrappers>)
 - [Ingredients](<Ingredients>)
 - [Miscellaneous Features](<Miscellaneous-Features>)
+- [Events](<Events>)
