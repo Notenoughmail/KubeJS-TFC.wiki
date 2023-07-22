@@ -10,7 +10,7 @@ In the `server.datapack.first`, `server.datapack.last`, `server.datapack.low_pri
 
 Have a look through some [examples](<#examples>) at the bottom of the page
 
-Additionally, there is a new startup event `rock_settings.register` which is used to add, remove, and modify rock layers in TFC's default world generation, the methods can be found [here](<#rock-layers>)
+Additionally, there is a new startup event `tfc.rock_settings.register` which is used to add, remove, and modify rock layers in TFC's default world generation, the methods can be found [here](<#rock-layers>)
 
 [1]: The difference between these is unclear, in testing I used `server.datapack.first` and things worked fine, so that's what will be used here
 
@@ -292,7 +292,7 @@ A test vein in gabbro:
 ![vein_example_vein_2](https://github.com/Notenoughmail/KubeJS-TFC/assets/78008321/48991af2-e062-4118-8f3f-573a3a26f489)
 
 # Rock Layers
-TFC's world is built around rock layers which can be modified through the modification of the `rock_layer_settings` property of TFC's [dimension source](https://terrafirmacraft.github.io/Documentation/1.18.x/worldgen/dimension/), KubeJS TFC allows you to add to, remove, or modify these values through the `rock_settings.register` startup event.
+TFC's world is built around rock layers which can be modified through the modification of the `rock_layer_settings` property of TFC's [dimension source](https://terrafirmacraft.github.io/Documentation/1.18.x/worldgen/dimension/), KubeJS TFC allows you to add to, remove, or modify these values through the `tfc.rock_settings.register` startup event.
 
 **Note**: These will only apply to worlds which do not have a `data/minecraft/dimension/overworld.json` file in their applied datapacks, however their names can be referenced in the file just like TFC's defaults
 
@@ -317,7 +317,7 @@ TFC's world is built around rock layers which can be modified through the modifi
 ### Example
 ```js
 // Adds a default rock layer consisting of vanilla blocks and spawning only in the top rock layer of the world
-onEvent('rock_settings.register', event => {
+onEvent('tfc.rock_settings.register', event => {
     event.addDefaultLayer('kubejs:my_rock_layer', rock => {
          rock.raw('minecraft:stone')
          rock.hardened('minecraft:deepslate')
@@ -339,7 +339,7 @@ onEvent('rock_settings.register', event => {
 ### Example
 ```js
 // Removes the chert rock type from the list of available rock layers
-onEvent('rock_settings.register', event => {
+onEvent('tfc.rock_settings.register', event => {
     event.removeDefaultLayer('tfc:chert')
 })
 ```
@@ -357,7 +357,7 @@ onEvent('rock_settings.register', event => {
 ### Example
 ```js
 // Modifies the dacite rock layer to have no spike blocks and pink sand as its sand block
-onEvent('rock_settings.register', event => {
+onEvent('tfc.rock_settings.register', event => {
     event.modifyDefaultLayer('tfc:dacite', rock => {
         rock.spike(null)
         rock.sand('tfc:sand/pink')
