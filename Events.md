@@ -2,6 +2,7 @@ KubeJS TFC adds several JS events
 
 - [Rock Settings](<World-Generation#rock-layers>)
 - [Limiting Containers](<#limiting-containers>)
+- [Register Climate Model](<#register-climate-model>)
 - [Select Climate Model](<#select-climate-model>)
 - [Start Fire](<#start-fire>)
 - [Prospect](<#prospect>)
@@ -50,6 +51,73 @@ onEvent('tfc.limit_container_size', event => {
 })
 ```
 
+# Register Climate Model
+This event goes in the `startup_scripts` folder
+
+TFC implements local temperature and rainfall, this is done through the use of climate models. This event has two methods `registerClimateModel` and `registerAdvancedClimateModel`. Both events take a resource location, the name of the model being registered, and a climate model consumer, which defines how your custom model behaves; the second method has the ability to set custom behaviors on world and chunk load in its consumer.
+
+## Consumer
+- `setCurrentTemperatureCalculation(callback)`: Sets the calculation for current temperature at a position. The callback provides:
+  - A `LevelReader`, the level
+  - A `BlockPos`, the position
+  - A `Long`, the calendar ticks
+  - An `Integer`, the number of days in a month
+  - And expects a number
+- `setAverageTemperatureCalculation(callback)`: Sets the calculation for the average temperature at a position. The callback provides: 
+  - A `LevelReader`, the level
+  - A `BlockPos`, the position
+  - And expects a number
+- `setAverageRainfallCalculation(callback)`: Sets the calculation for the average rainfall at a position. The callback provides:
+  - A `LevelReader`, the level
+  - A `BlockPos`, the position
+  - And expects a number between 0 and 500
+- `setAirFog(callback)`: Sets the fogginess at a position and time. The callback provides:
+  - A `LevelReader`, the level
+  - A `BlockPos`, the position
+  - A `Long`, the calendar ticks
+  - And expects a number between 0 and 1
+- `setWaterFog(callback)`: Sets the water fogginess at a position and time. The callback provides:
+  - A `LevelReader`, the level
+  - A `BlockPos`, the position
+  - A`Long`, the calendar ticks
+  - And expects a number between 0 and 1
+- `getClimateSeed()`: Returns the climate seed, a number based on the level's seed
+- `getNewnoise()`: Returns an OpenSimplex2D noise generator.
+- `getTemperatureSettings()`: Returns the level's temperature [climate settings](https://terrafirmacraft.github.io/Documentation/1.18.x/worldgen/dimension/#climate-settings), or the default if none
+- `getRainfallSettings()`: Returns the level's rainfall climate settings, or default if none
+- `averageTemperature`: Returns a reference to the model's average temperature calculation, use `getValue(LevelReader, BlockPos)` to get its value
+- `averageRainfall`: Returns a reference to the model's average rainfall calculation, use `getValue(LevelReader, BlockPos)` to get its value
+- `currentTemperature`: Returns a reference to the model's current temperature calculation, use `getValue(LevelReader, BlockPos, Long, Int) to get its value
+- `airFog`: Returns a reference to the model's air fog calculation, use `getValue(LevelReader, BlockPos, Long) to get its value
+- `waterFog`: Returns a reference to the model's water fog calculation, use `getValue(LevelReader, BlockPos, Long) to get its value
+
+If registering an advanced model the following are also available
+- `setOnWorldLoad(callback)`: Sets what should be done upon the world loading. The callback provides:
+  - A `ServerLevel`, the level
+- `setOnChunkLoad(callback)`: Sets what should be done upon a chunk loading, by default this is only called during world generation and TFC's update climate command. The callback provides:
+  - A `WorldGenLevel`, the level
+  - A `ChunkAccess`, the chunk
+  - A `ChunkData`, the chunk's TFC data
+
+## Example
+```js
+onEvent('tfc.climate_model.register', event => {
+    event.registerClimateModel('kubejs:my_model', model => {
+        model.setAverageTemperatureCalculation((level, pos) => {
+            return (pos.x + pos.z) / 2000 + (pos.y / 60)
+        })
+        model.setAirFog((level, pos, calendarTicks) => {
+            return JavaMath.sin(Calendar.getCalendar(level).getCalendarDayTime() / 12000 * JavaMath.PI);
+        })
+    })
+    event.registerAdvancedClimateModel('kubejs:my_advanced_model', model => {
+         model.setOnWorldLoad(level => {
+             console.log(`Loading into dimension: ${level.dimension}`)
+         })
+    })
+})
+```
+
 # Select Climate Model
 This event goes in the `startup_scripts` folder. It can be reloaded at any time.
 
@@ -60,6 +128,8 @@ TFC implements local temperature and rainfall, this is done through the use of c
 Returns the level
 ### getModel()
 Returns the climate model that applies to the level, defaults to BiomeBasedClimateModel. TFC sets the Overworld to use the OverworldCliamteModel.
+### getmodelName()
+Returns the climate model's id
 ### setModel(ClimateModel)
 Sets the climate model to use for the associated level. The ability to make custom climate models is in the works
 
@@ -87,20 +157,11 @@ Returns the block face that was clicked
 ### getItem()
 Returns the ItemStackJS representing the item used
 ### getFireResult()
-Returns the FireResult of the event. Defaults to FireResult.IF_FAILED.
-- FireResult.IF_FAILED: Places a fire block if the event isn't cancelled
-- FireResult.ALWAYS: Guarantee a fire block will place
-- FireResult.NEVER: Ban a fire block from being placed
+Returns the [FireResult](<Miscellaneous-Features#fireresult>) of the event. Defaults to FireResult.IF_FAILED.
 ### setFireResult(FireResult)
 Sets the event's FireResult
 ### isStrong()
-Returns a boolean indicating if the vent is 'strong'. An event is strong for any of:
-- The fire starting is the primary functionality
-- Destructive fire starting behavior is desired (creating fire blocks, lighting log piles)
-An event is not strong for any of:
-- The fire starting may have been secondary behavior or a side effect (misclicks)
-- Destructive fire starting behaviors should not be attempted
-These are of course guild lines.
+Returns a boolean indicating if the event's [FireStrength](<Miscellaneous-Features#firestrength>) is strong
 ### getEntity()
 Returns the EntityJS of the player that performed the fire start, may be null
 ### getServer()
@@ -189,6 +250,8 @@ Returns the ItemStackJS of the held item, usually a bucket or shears
 Returns the ItemStackJS of the product, may be empty
 ### getFluidProduct()
 Returns the FluidStackJS of the product, may be empty
+### isItemProduct()
+Returns true if the item product isn't empty
 ### setItemProduct(ItemStackJS)
 Sets the item product
 ### setFluidProduct(FluidStackJS)
