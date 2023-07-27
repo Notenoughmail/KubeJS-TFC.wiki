@@ -131,14 +131,14 @@ Returns the climate model that applies to the level, defaults to BiomeBasedClima
 ### getmodelName()
 Returns the climate model's id
 ### setModel(ClimateModel)
-Sets the climate model to use for the associated level. The ability to make custom climate models is in the works
+Sets the climate model to use for the associated level. This will accept the name of a climate model or a direct reference to a climate model object
 
 ## Example
 ```js
 onEvent('tfc.climate_model.select', event => {
     event.getLevel()
     event.getModel()
-    event.setModel(event.getModel())
+    event.setModel('kubejs:my_model')
 })
 ```
 
