@@ -371,7 +371,7 @@ event.recipes.tfc.advanced_shaped_crafting(ItemProvider.of('2x tfc:metal/rod/cop
   'A', 
   'B'
 ], {
-  A: Item.of('#tfc:hammers').ignoreNBT(),
+  A: '#tfc:hammers',
   B: 'tfc:metal/ingot/copper'
 }, 1, 0)
 ```
@@ -431,7 +431,7 @@ event.recipes.tfc.damage_inputs_shaped_crafting(event.shaped('minecraft:chest', 
   'AAA'
 ], {
   A: '#minecraft:planks',
-  B: Item.of('#tfc:saws').ignoreNBT()
+  B: '#tfc:saws'
 }))
 
 // Second syntax style
@@ -441,7 +441,7 @@ event.recipes.tfc.damage_inputs_shaped_crafting('minecraft:chest', [
   'AAA'
 ], {
   A: '#minecraft:planks',
-  B: Item.of('#tfc:saws').ignoreNBT()
+  B: '#tfc:saws'
 })
 ```
 
@@ -462,13 +462,13 @@ The second matches the syntax of KubeJS' default shapeless crafting recipes, see
 // First syntax style
 event.recipes.tfc.damage_inputs_shapeless_crafting(event.shapeless('5x minecraft:bone_meal', [
   'minecraft:bone',
-  Item.of('#tfc:hammers').ignoreNBT()
+  '#tfc:hammers'
 ]))
 
 // Second syntax style
 event.recipes.tfc.damage_inputs_shapeless_crafting('5x minecraft:bone_meal', [
   'minecraft:bone',
-  Item.of('#tfc:hammers').ignoreNBT()
+  '#tfc:hammers'
 ])
 ```
 
