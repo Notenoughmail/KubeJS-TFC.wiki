@@ -40,6 +40,9 @@ if you have [TFC Rosia](https://legacy.curseforge.com/minecraft/mc-mods/tfc-rosi
 - [Extruding Machine](#extruding-machine)
 - [Rolling Machine](#rolling-machine)
 
+if you have [ArborFirmaCraft](https://www.curseforge.com/minecraft/mc-mods/arborfirmacraft) installed, the following recipes are also supported
+- [Tree Tapping](#tree-tapping)
+
 KubeJS TFC also adds three type [wrappers](<wrappers>) for easier building of recipes, they will be linked in each recipe just like TFC's [Official Docs](https://terrafirmacraft.github.io/Documentation/1.18.x/data/recipes/#heating) do. In addition the appropriate recipe page will be linked from each recipe.
 
 #### Some Helpful Notes
@@ -609,4 +612,23 @@ event.recipes.rosia.extruding_machine('minecraft:dirt', 'tfc:metal/ingot/bismuth
 ```js
 // Roll a dirt block into 5 oak logs
 event.recipes.rosia.rolling_machine('5x minecraft:oak_log', 'minecraft:dirt')
+```
+
+## Tree Tapping
+- 1st argument: A fluid stack, the result of the recipe
+- 2nd argument: A [block ingredient](<wrappers#block-ingredient>), the block the tree tap needs to be attached to
+- *optional 3rd argument*: A boolean, determines if the recipe will only work if the block has the `natural=true` blockstate, defaults to true
+
+*Note*: The block(s) that are tapped need the `afc:tappable_logs` block tag
+
+### Extra Methods
+- `.minTemp(number)`: Sets the minimum ambient temperature the recipe can be completed at, defaults to -50°C
+- `.maxTemp(number)`: Sets the maximum ambient temperature the recipe can be completed at, defaults to 50°C
+- `.requiresNatural(boolean)`: See 3rd argument above
+- `.onlyInSpring(boolean)`: Determines if the recipe can only be completed during spring, defaults to false
+- `.onlyInspring()`: equivalent to `.onlyInSpring(true)`
+
+### Example
+```js
+event.recipes.afc.tree_tapping(Fluid.of('minecraft:milk', 5), 'minecraft;stone', false).minTemp(3).maxTemp(18)
 ```
