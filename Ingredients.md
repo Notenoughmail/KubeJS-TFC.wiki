@@ -8,7 +8,7 @@ KubeJS TFC adds the ability to write TFC's [ingredient types](https://terrafirma
 - [Fluid Item](<#fluid-item>)
 - [Shortcuts](<#shortcuts>)
 
-**Note**: These ingredient types have an optional internal ingredient which is used to specify their item ingredient, the count of this internal ingredient will be ignored when parsing, so if you want to have multiple of these ingredients without repeating yourself, use `.withcount(int)` after specifying the ingredient. See not rotten's [example](<#examples>)
+**Note**: These ingredient types have an optional internal ingredient which is used to specify their item ingredient, the count of this internal ingredient will be ignored when parsing, so if you want to have multiple of these ingredients without repeating yourself, use `.withCount(int)` after specifying the ingredient. See not rotten's [example](<#examples>)
 
 # Not Rotten
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/ingredients/#not-rotten)!
