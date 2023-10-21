@@ -8,6 +8,7 @@ KubeJS TFC adds several JS events
 - [Prospect](<#prospect>)
 - [Logging](<#logging>)
 - [Animal Product](<#animal-product>)
+- [Collapse](<#collapse>)
 
 ProbeJS is highly recommended when working with these
 
@@ -119,7 +120,7 @@ onEvent('tfc.climate_model.register', event => {
 ```
 
 # Select Climate Model
-This event goes in the `startup_scripts` folder. It can be reloaded at any time.
+This event goes in the `startup_scripts`or `server_scripts` folders. It can be reloaded at any time.
 
 TFC implements local temperature and rainfall, this is done through the use of climate models. Whenever a world is loading or selecting its climate model, this event is fired. It is only fired on the server.
 
@@ -143,7 +144,7 @@ onEvent('tfc.climate_model.select', event => {
 ```
 
 # Start Fire
-This event goes in the `startup_scripts` folder. It can be reloaded at any time. It can be cancelled.
+This event goes in the `startup_scripts` or `server_scripts` folders. It can be reloaded at any time. It can be cancelled.
 
 TFC uses this event for lighting fires or optionally light-able blocks. This event *should* be cancelled if it was handled here. If you want your items to act like Flint and Steel or Torches, add them to either the `tfc:starts_fires_with_items` tag or the `tfc:starts_fires_with_durability` tags.
 
@@ -179,7 +180,7 @@ onEvent('tfc.start_fire', event => {
 ```
 
 # Prospect
-This event goes in the `startup_scripts` folder. It can be reloaded at any time.
+This event goes in the `startup_scripts` or `server_scripts` folders. It can be reloaded at any time.
 
 Whenever a prospector's pick used this event is fired. It is purely informational and cannot change anything.
 
@@ -194,6 +195,8 @@ Returns the Player of the player that prospected
 Returns the LevelJS of the player that prospected
 ### getServer()
 Returns the ServerJS of the level, may be null
+### getProspectResult()
+Returns the ProspectResult of the event
 
 ## Example
 ```js
@@ -203,33 +206,31 @@ onEvent('tfc.prospect', event => {
 ```
 
 # Logging
-This event goes in the `startup_scripts` folder. It can be reloaded at any time. It can be cancelled.
+This event goes in the `startup_scripts` or `server_scripts` folders. It can be reloaded at any time. It can be cancelled.
 
 This event is fired when a tree is about to be felled by an axe. Cancelling it will cause the block to be broken normally.
 
 ## Methods
-### getlevel()
-Returns the LevelAccessor of the event
-### getPos()
-Returns the BlockPos of the block
-### getState()
-Returns the BlockState of the broken block
+### getLevel()
+Returns the LevelJS of the event
 ### getAxe()
-Returns an ItemStackJS representing the axe used
+Returns the ItemStackJS of the axe used
+### getBlock()
+Returns the BlockContainerJS of the block broken
 
 ## Example
 ```js
 onEvent('tfc.logging', event => {
-    if (event.getAxe().hasTag('logging_deny_list')) {
+    if (event.getAxe().hasTag('kubejs:logging_deny_list')) {
          event.cancel()
     }
 })
 ```
 
 # Animal Product
-This event goes in the `startup_scripts` folder. It can be reloaded at any time. It can be cancelled.
+This event goes in the `startup_scripts` or `server_scripts` folders. It can be reloaded at any time. It can be cancelled.
 
-This event is fired whenever a sheep is sheared or a cow is milked, cancelling it will prevent the default behavior, which is controlled by each entity's implementation. This event does not control if an entity can give products, it is for the sole purpose of modifying/blocking what happens when products are made.
+This event is fired whenever a sheep is sheared, a cow is milked, or similar action happens, cancelling it will prevent the default behavior, which is controlled by each entity's implementation. This event does not control if an entity can give products, it is for the sole purpose of modifying/blocking what happens when products are made.
 
 This event has a product, it may either be an ItemStackJS or a FluidStackJS, not both. Only the non-empty type will retain modifications, attempting to change the type will void the the original product.
 
@@ -273,3 +274,28 @@ onEvent('tfc.animal_product', event => {
     }
 })
 ```
+
+# Collapse
+This event goes in the `startup_scripts` or `server_scripts` folders. It can be reloaded at any time.
+
+This event is fired whenever a collapse happens, including fake/visual-only collapses.
+
+## Methods
+### getCenterBlock()
+Returns the BlockContainerJS of the center block
+### getLevel()
+Returns the LevelJS of the event
+### getRadiusSquared()
+Returns the squared radius of the collapse, will be 0 if the collapse is fake
+### getSecondaryPositions()
+Returns a list<BlockPos> containing the positions of blocks also effected by the collapse
+### isFake()
+Returns true if the collapse is fake
+
+## Example
+```js
+onEvent('tfc.collapse', event -> {
+    event.secondaryPositions.forEach(pos -> {
+         event.level.minecraftLevel.playSound(null, pos, 'minecraft:block.wood.break', 'blocks', 1.0, 1.0)
+    })
+})
