@@ -22,7 +22,7 @@ A full list of available tags is also available [here](https://terrafirmacraft.g
 # Geodes
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/worldgen/features/#geode)!
 
-- 1st argument: A string, the name of the feature
+- 1st argument: A string, the name of the feature, if no namespace is provided, it will default to `kubejs_tfc`
 - 2nd argument: A consumer with several methods
   - `outer(string)`: Accepts a block state and sets the outer layer of the geode
   - `middle(string)`: Accepts a block state and sets the middle layer of the geode
@@ -57,14 +57,14 @@ onEvent('server.datapack.first', event => {
     })
 })
 onEvent('tags.worldgen.placed_feature', event => {
-    event.add('tfc:in_biome.veins', 'kubejs_tfc:geode_test')
+    event.add('tfc:in_biome/veins', 'kubejs_tfc:geode_test')
 })
 ```
 
 # Buolders
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/worldgen/features/#boulder)!
 
-- 1st argument: A string, the name of the feature
+- 1st argument: A string, the name of the feature, if no namespace is provided, it will default to `kubejs_tfc`
 - 2nd argument: A consumer with one method:
   - `state`
     - 1st argument: A block state, representing the ‘raw’ rock block of a rock type
@@ -76,7 +76,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/world
 // Builds a boulder which is made of the gravel and cobble corresponding to the type the boulder is in for limestone and shale
 // The placement is identical to TFC's default boulder placement
 onEvent('server.datapack.first', event => {
-    event.buildTFCBoulder('boulder_test', e => {
+    event.buildTFCBoulder('ae2:boulder_test', e => {
         e.state('tfc:rock/raw/limestone', 'tfc:rock/gravel/limestone', 'tfc:rock/cobble/limestone')
         e.state('tfc:rock/raw/shale', 'tfc:rock/gravel/shale', 'tfc:rock/cobble/limestone')
     }, e => {
@@ -89,14 +89,14 @@ onEvent('server.datapack.first', event => {
     })
 })
 onEvent('tags.worldgen.placed_feature', event => {
-    event.add('tfc:feature/boulders', 'kubejs:tfc:boulder_test')
+    event.add('tfc:feature/boulders', 'ae2:boulder_test')
 })
 ```
 
 # Thin Spikes
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/worldgen/features/#thin-spike)!
 
-- 1st argument: A string, the name of the feature
+- 1st argument: A string, the name of the feature, if no namespace is provided, it will default to `kubejs_tfc`
 - 2nd argument: A consumer with several methods:
   - `state(string)`: Accepts a block state and sets the block to be used. **Note:** must be a [thin spike block](https://github.com/Notenoughmail/KubeJS-TFC/wiki/Items-and-Blocks#thin-spike)
   - `radius(integer)`: Accepts an integer, in the range [1, 16], and sets the radius which to place spikes in
@@ -141,7 +141,7 @@ onEvent('tags.worldgen.placed_feature', event => {
 # Veins
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/worldgen/features/veins/)!
 
-- 1st argument: A string, the name of the feature
+- 1st argument: A string, the name of the feature, if no namespace is provided, it will default to `kubejs_tfc`
 - 2nd argument: A consumer with several methods:
   - `type(string)`: Accepts a `cluster`, `disc`, or `pipe` and sets the type of vein this feature will be, defaults to `cluster`
   - `rarity(integer)`: Accepts an integer and sets the rarity, defaults to 60
@@ -206,7 +206,7 @@ onEvent('tags.worldgen.placed_feature', event => {
 # If-Then
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/worldgen/features/#if-then)!
 
-- 1st argument: A string, the name of the feature
+- 1st argument: A string, the name of the feature, if no namespace is provided, it will default to `kubejs_tfc`
 - 2nd argument: A string, the name of a feature to be placed
 - 3rd argument: A string, the name of a feature to be placed if the first feature successfully places
 - 4th argument: A [feature placement consumer](<#placing-features>)
