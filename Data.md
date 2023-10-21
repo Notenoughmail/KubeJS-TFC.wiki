@@ -15,11 +15,15 @@ In the `server.datapack.first`, `server.datapack.last`, `server.datapack.low_pri
 - [Supports](<#supports>)
 - [Sluicing](<#sluicing>)
 - [Panning](<#panning>)
+- [Climate Range](<#climate-range>)
+- [Fauna](<#fauna>)
 - [FirmaLife Greenhouses](<#greenhouses>)
 - [FirmaLife Plantables](<#plantables>)
 - [Beneath Nether Fertilizers](<#nether-fertilizers>)
 
 [1]: The difference between these is unclear, in testing I used `server.datapack.first` and things worked fine, so that's what will be used here
+
+Additionally, there is a way to access some of the data TFC attaches to players when you have access to a `PlayerJS` object, see [here](<#attached-tfc-data>) for specifics
 
 # Damage Resistances
 See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/custom/#damage-resistances)!
@@ -33,6 +37,7 @@ TFC has two different types of damage resistance, item and entity
     - piercing/p
     - slashing/s
     - crushing/c
+- *optional 3rd argument*: A `ResourceLocation` which determines the name/file of the resistance, if not provided a name will be automatically generated based on the ingredient
 
 ### Example
 ```js
@@ -49,6 +54,7 @@ onEvent('server.datapack.first', event => {
     - piercing/p
     - slashing/s
     - crushing/c
+- *optional 3rd argument*: A `ResourceLocation` which determines the name/file of the resistance, if not provided a name will be automatically generated based on the ingredient
 
 ### Example
 ```js
@@ -72,6 +78,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
       - `duration(integer)`: Accepts an integer and sets the number of ticks the effects will be apllied for, defaults to 20
       - `amplifier(integer)`: Accepts an integer and sets the level of the effect applied, defaults to 0
       - `chance(number)`: Accepts a number, in the range [0, 1], and sets the chance the effect will be applied per 25mB drank, defaults to 1
+- *optional 3rd argument*: A `ResourceLocation` which determines the name/file of the drinkable, if not provided a name will be automatically generated based on the fluid ingredient
 
 ## Example
 ```js
@@ -96,6 +103,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
     - nitrogen/n
     - phosphorous/p
     - potassium/k
+- *optional 3rd argument*: A `ResourceLocation` which determines the name/file of the fertilizer, if not provided a name will be automatically generated based on the ingredient
 
 ## Example
 ```js
@@ -123,6 +131,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
   - `vegetables(number)`: Accepts a number and defines how much of the vegetables nutrient the ingredient provides, defaults to 0
   - `protein(number)`: Accepts a number and defines how much of the protein nutrient the ingredient provides, defaults to 0
   - `dairy(number)`: Accepts a number and defines how much of the dairy nutrient the ingredient provides, defaults to 0
+- *optional 3rd argument*: A `ResourceLocation` which determines the name/file of the food item, if not provided a name will be automatically generated based on the ingredient
 
 ## Example
 ```js
@@ -142,6 +151,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 - 1st argument: An item ingredient which the fuel values will apply to
 - 2nd argument: A number representing the temperature (℃) at which the ingredient will burn for
 - 3rd argument: An integer representing the duration, in ticks, the ingredient will burn for
+- *optional 4th argument*: A `ResourceLocation` which determines the name/file of the fuel, if not provided a name will be automatically generated based on the ingredient
 
 ## Example
 ```js
@@ -156,14 +166,15 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 
 - 1st argument: An item ingredient which the heat definition applies to
 - 2nd argument: A number which specifies how fast the item heats up relative to others
-- *optional 3rd argument*: A number which determines above which temperature (℃) the ingredient may be forged
-- *optional 4th argument*: A number which determines above which temperature (℃) the ingredient may be welded
+- ***nullable** 3rd argument*: A number which determines above which temperature (℃) the ingredient may be forged
+- ***nullable** 4th argument*: A number which determines above which temperature (℃) the ingredient may be welded
+- *optional 5th argument*: A `ResourceLocation` which defines the name/file this heat uses, if not provided a name will be automatically generated based on the ingredient
 
 ## Example
 ```js
 // Gives netherite ingots a heat definition that makes them heat up slower than most materials and able to forge at 1450℃
 onEvent('server.datapack.first', event => {
-    event.addTFCHeat('minecraft:netherite_ingot', 3.05, 1450)
+    event.addTFCHeat('minecraft:netherite_ingot', 3.05, null, 1450)
 })
 ```
 
@@ -177,6 +188,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
       - Allowed values: `tiny`, `very_small`, `small`, `normal`, `large`, `very_large`, `huge`
     - weight/w
       - Allowed values: `very_light`, `light`, `medium`, `heavy`, `very_heavy`
+- *optional 3rd argument*: A `ResourceLocation` which determines the name/file of the item size, if not provided a name will be automatically generated based on the ingredient
 
 ## Example
 ```js
@@ -192,6 +204,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 - 1st argument: A [fluid stack ingredient](<wrappers#fluid-stack-ingredient>) which determines the fluids this lamp fuel applies to, the amount will be ignored
 - 2nd argument: A [block ingredient](<wrappers#block-ingredient>) which determines which lamp blocks the fuel may be added to
 - 3rd argument: An integer representing how fast the lamp burns fuel, in ticks per mB
+- *optional 4th argument*: A `ResourceLocation` which determines the name/file of the lamp fuel, if not provided a name will be automatically generated based on the fluid ingredient
 
 ## Example
 ```js
@@ -209,9 +222,8 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 - 3rd argument: A number which specifies how fast the metal heats up relative to others
 - 4th argument: An item ingredient which defines the ingot items of the metal
 - 5th argument: An item ingredient which defines the sheet items of the metal
-- *optional 6th argument:*: An integer which determines the tier of the metal, defaults to 0
-
-When you go to reference your metals, in alloy recipes or simply to add their textures, you will need to know the name of the metal, specifically the resource location. Using the terms from the textures subsection of the main page, \<the metal namespace\> will *always* be `kubejs_tfc` when using this method, and \<the metal name\> will be the fluid string with all non a-z0-9 characters replaced with underscores.
+- 6th argument: An integer which determines the tier of the metal, defaults to 0
+- *optional 7th argument*: A `ResourceLocation` which determines the name/file of the metal, if not provided a name will be automatically generated with `kubejs_tfc` as the namespace and the path will be the fluid string will all non `a-z0-9` characters replaced with underscores
 
 Using the example below, the metal will be `kubejs_tfc:minecraft_water`, and the texture location will be `kubejs_tfc:textures/block/metal/full/minecraft_water.png`
 
@@ -221,7 +233,7 @@ Alternatively put `settings.dataPackOutput = true` at the top of your script fil
 ```js
 // Makes water melt at 0℃, heat up slowly with iron ingots as the ingot item and gold ingots as the sheet item
 onEvent('server.datapack.first', event => {
-    event.addTFCMetal('minecraft:water', 0, 50, 'minecraft:iron_ingot', 'minecraft:gold_ingot')
+    event.addTFCMetal('minecraft:water', 0, 50, 'minecraft:iron_ingot', 'minecraft:gold_ingot', 0)
 })
 
 // An example of referring to the metal
@@ -240,6 +252,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 - 2nd argument: An integer representing the number of blocks up this support supports
 - 3rd argument: An integer representing the number of blocks down this support supports
 - 4th argument: An integer representing the number of blocks horizontally the support supports
+- *optional 5th argument*: A `ResourceLocation` which determines the name/file of the support, if not provided a name will be automatically generated based on the block ingredient
 
 ## Example
 ```js
@@ -255,6 +268,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 - 1st argument: An ingredient, matching the items that will go into the sluice
 - 2nd argument: A String, representing the location of the loot table to be used
   - See the main page and its links for making loot tables, or take a look at [LootJS](https://www.curseforge.com/minecraft/mc-mods/lootjs)
+- *optional 3rd argument*: A `ResourceLocation` which determines the name/file of the sluicing definition, if not provided a name will be automatically generated based on the ingredient.
 
 ## Example
 ```js
@@ -270,14 +284,73 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 - 1st argument: A [block ingredient](<wrappers#block-ingredient>), matching the blocks that will go into the pan
 - 2nd argument: A String, representing the location of the loot table to be used
   - See the main page and its links for making loot tables, or take a look at [LootJS](https://www.curseforge.com/minecraft/mc-mods/lootjs)
-- 3rd argument: A string array, representing an array of model locations which will be iterated through and rendered as panning progresses. Must have at least one model, but may have as many as you wish
+- 3rd argument: A string list, representing an list of model locations which will be iterated through and rendered as panning progresses. Must have at least one model, but may have as many as you wish
   - **Note:** These models need to be added to the Forge Special Model Registry. If the models aren't working, see the main page and its instructions on adding them through the client config
+- *optional 4th argument*: A `ResourceLocation` which determines the name/file of the panning definition, if not provided the name will be automatically generated based off the block ingredient
 
 ## Example
 ```js
 // Associates dirt with the tfc:blocks/clay/loam loot table when panned and uses the full quartzite native gold and native gold result models
 onEvent('server.datapack.first', event => {
-    event.addTFCPanning('minecraft:dirt', 'tfc:blocks/clay/loam', 'tfc:item/pan/native_gold/quartzite_full', 'tfc:item/pan/native_gold/result')
+    event.addTFCPanning('minecraft:dirt', 'tfc:blocks/clay/loam', ['tfc:item/pan/native_gold/quartzite_full', 'tfc:item/pan/native_gold/result'])
+})
+```
+
+# Climate Range
+See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/custom/#climate-ranges)!
+
+- 1st argument: A consumer with several optional methods
+  - `minHydration(integer)`: Sets the `min_hydration` property, in the range [0,100]
+  - `maxHydration(integer)`: Sets the `max_hydration` property, in the the range [0, 100]
+  - `hydrationWiggle(integer)`: Sets the `hydration_wiggle_range` property
+  - `minTemperature(integer)`: Sets the `min_temperature` property
+  - `maxTemperature(integer)`: Sets the `max_temperature` property
+  - `temperatureWiggle(integer)`: Sets the `temperature_wiggle_range` property
+- 2nd argument: A `ResourceLocation` which defines the name/file of the climate range
+
+## Example
+```js
+// Makes it so barley can grow anywhere between hydration levels of 70 to 75 with a wiggle range of 30
+onEvent('server.datapack.first', event => {
+    event.addTFCClimateRange(climate => {
+        climate.minHydration(70)
+        climate.maxHydration(75)
+        climate.hydrationWiggle(30)
+    }, 'tfc:barley')
+})
+```
+
+# Fauna
+See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/custom/#fauna)!
+
+- 1st argument: A consumer with methods matching world generation feature placement [climate consumer](https://github.com/Notenoughmail/KubeJS-TFC/wiki/World-Generation#climateconsumer)
+- 2nd argument: A consumer with several optional methods
+  - `chance(integer)`: Sets the chance (in 1/N chunks) that something will spawn
+  - `distanceBelowSeaLevel(integer)`: Sets the distance below sea level something must spawn under, should only be used for aquatic animals
+  - `solidGround(boolean)`: If true, requires the mob to spawn on a block with the `minecraft:valid_spawn` tag
+  - `maxBrightness(integer)`: Sets the maximum brightness the mob may spawn at
+- 3rd argument: A `ResourceLocation` which determines the name/file of the fauna definition
+
+## Example
+```js
+/* 
+ * Makes it so orcas can spawn in regions
+ * - between 3 and 23 degrees Celsius
+ * - with at least 75 mm of rain
+ * in areas
+ * - at least 13 blocks below sea level
+ * - no brighter than 7
+ */
+onEvent('server.datapack.first', event => {
+    event.addTFCFauna(climate => {
+        climate.minTemp(3)
+        climate.maxTemp(23)
+        climate.minRain(75)
+    }, fauna => {
+        fauna.chance(20)
+        fauna.distanceBelowSeaLevel(13)
+        fauna.maxBrightness(7)
+    }, 'tfc:orca')
 })
 ```
 
@@ -286,6 +359,7 @@ See the [main page](https://github.com/eerussianguy/firmalife/wiki/Datapack-Docu
 
 - 1st argument: A [block ingredient](<wrappers#block-ingredient>) which determines which blocks are part of this greenhouse
 - 2nd argument: An integer representing the tier of the blocks defined
+- *optional 3rd argument*: A `ResourceLocation` which determines the name/file of the greenhouse definition, if not provided a name will be automatically generated based on the block ingredient
 
 ## Example
 ```js
@@ -317,6 +391,7 @@ See the [main page](https://github.com/eerussianguy/firmalife/wiki/Datapack-Docu
   - `specials(string...)`: Accepts an array of strings corresponding to extra textures the planter uses. Rules vary depending on planter:
     - For `hanging`: Specify the fruit texture
     - For everything else this method isn't needed
+- *optional 3rd argument*: A `ResourceLocation` which determines the name/file of the plantable definition, if not provided a name will be automatically generated based on the ingredient
 
 ## Example
 ```js
@@ -345,6 +420,7 @@ onEvent('server.datapack.first', event => {
     - flame/f
     - decay/c
     - sorrow/s
+- *optional 3rd argument*: A `ResourceLocation` which determines the name/file of the fertilizer, if not provided a name will be automatically generated based on the ingredient
 
 ## Example
 ```js
@@ -352,4 +428,66 @@ onEvent('server.datapack.first', event => {
 onEvent('server.datapack.first', event => {
     event.addBeneathFertilizer('minecraft:crimson_fungus', 'f=0.7, d=0.2')
 })
+```
+
+# Attached TFC Data
+In order to add nutrition, the chisel mode, and a few other TFC attaches some data onto the player, this can be access through a `PlayerJS` object through the `.getData()` method which returns a map 0f strings to objects. Use `tfc:player_data' to access a wrapper for all of TFC's attached data.
+
+This wrapper has several methods to read and modify the state of TFC's additional data
+
+## getChiselMode()
+Returns the player's chisel mode
+## setChiselMode(string)
+Sets the player's chisel mode, accepts `smooth`, `stair`, and `slab`
+## getIntoxicatedTicks()
+Returns the number of remaining ticks the player is intoxicated for
+## addIntoxicationTicks(number)
+Increases the player's intoxicated ticks by the amount provided
+## getLastDrinkTick()
+Returns the tick the player last drank
+## setLastDrinkTick(number)
+Sets the tick the player last drank
+## playerEat(ItemStackJS)
+Makes the player eat the provided stack
+## getFoodLevel()
+Returns the player's food level
+## needsFood()
+Returns true if the player is less than full hunger
+## addExhaustion(number)
+Adds the exhaustion provided
+## getSaturationLevel()
+Returns the player's saturation level
+## setFoodLevel(integer)
+Sets the player's food level
+## setSaturationlevel(number)
+Sets the player's saturation elvel
+## getThirstModifier()
+Returns the total thirst lost per tick for the player on a scale 0f [0, 100], with 100 being a full bar
+## getThirstContributionFromTemperature()
+Returns the thirst the player loses from ambient temperature on top of regular loss
+## getThirst()
+Returns the player's thirst level
+## setThirst(number)
+Sets the player's thirst level
+## addThirst(number)
+Adds the specified amount of thirst to the player
+## getAverageNutrition()
+Returns the average nutrition of the player
+## getNutrient(Nutrient)
+Returns the nutrient value in the range [0, 1]. accepts `grain`, `fruit`, `vegetables`, `protein`, and `dairy`
+## getNutrients()
+Returns a number array representing the nutrient values, in the order `grain`, `fruit`, `vegetables`, `protein`, `dairy`
+
+## Example
+```js
+/*
+ * @param {Internal.PlayerJS} player
+ */
+function doThing(player) {
+    let data = player.data['tfc:player_data']
+
+    if (data.needsFood() && data.thirstModifier > 3) {
+        // Do the thing idk
+    }
+}
 ```
