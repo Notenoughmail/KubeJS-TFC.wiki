@@ -27,7 +27,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/world
   - `outer(string)`: Accepts a block state and sets the outer layer of the geode
   - `middle(string)`: Accepts a block state and sets the middle layer of the geode
   - `inner(string...)`: Accepts an array of weighted block states and sets the inner layer of the geode
-- 3rd argument: A [feature placement consumer](<#placing features>)
+- 3rd argument: A [feature placement consumer](<#placing-features>)
 
 ## Example
 ```js
@@ -69,7 +69,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/world
   - `state`
     - 1st argument: A block state, representing the ‘raw’ rock block of a rock type
     - 2nd argument: A block state array, representing the blocks to be used when placing the boulder
-- 3rd argument: A [feature placement consumer](<#placing features>)
+- 3rd argument: A [feature placement consumer](<#placing-features>)
 
 ## Example
 ```js
@@ -102,7 +102,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/world
   - `radius(integer)`: Accepts an integer, in the range [1, 16], and sets the radius which to place spikes in
   - `tries(integer)`: Accepts an integer and sets how many attempts should be made to place spikes
   - `heights(integer, integer)`: Accepts two integers, the first setting the minimum height of the spike, and the second the maximum
-- 3rd argument: A [feature placement consumer](<#placing features>)
+- 3rd argument: A [feature placement consumer](<#placing-features>)
 
 ## Example
 ```js
@@ -209,7 +209,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/world
 - 1st argument: A string, the name of the feature
 - 2nd argument: A string, the name of a feature to be placed
 - 3rd argument: A string, the name of a feature to be placed if the first feature successfully places
-- 4th argument: A [feature placement consumer](<#placing features>)
+- 4th argument: A [feature placement consumer](<#placing-features>)
 
 # Placing Features
 World generation features are made up of two parts, their configuration and their placement, typically in separate files, but due to not being restricted to using raw json files, KubeJS TFC allows you to define a feature's placement with its configuration through a feature placement consumer. Several of the methods can be seen in the above examples, but a full list will be provided here:
