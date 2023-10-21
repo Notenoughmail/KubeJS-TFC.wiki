@@ -17,6 +17,7 @@ KubeJS TFC provides the ability to make your own version of some of TFC's items 
 - [Hoe](<#hoe>)
 - [Javelin](<#javelin>)
 - [Fluid Container](<#fluid-container>)
+- [Tool](<#tool>)
 
 #### New Method
 KubeJS TFC also adds the `.useTFCDamageCalculation()` method to all tools, this makes it so the tier's attack damage bonus is [multiplicative](https://github.com/TerraFirmaCraft/TerraFirmaCraft/blob/1.18.x/src/main/java/net/dries007/tfc/common/items/ToolItem.java#L26-L30) instead of additive. Use this after all other methods
@@ -142,6 +143,23 @@ event.create('my_container', 'tfc:fluid_container')
 - `.fluidTagAccept(string)`: Accepts a string, determines which fluids are allowed in the item. Defaults to `tfc:usable_in_jug`
 - `.filledDisplayName(string)`: Accepts a string, sets the display name of the item's filled state. Defaults to `%s ` + the default filled name
   - **Note**: the `%s` represents where in the name the contained fluid should appear. In the above example the default would give 'Whiskey My Container', but putting `My %s Container` in this method would give 'My Whiskey Container'
+
+## Tool
+This create a new tool item
+
+It is functionally the same as a shovel/pick/axe but takes damage when breaking TFC plants
+
+This is a tiered item, so all the methods that apply to shovels/picks/axes apply as well
+
+### Example
+```js
+event.create('my_tool', 'tfc:tool').knife()
+```
+
+### Extra Methods
+- `.mineableBlocksTag(string)`: Determines which blocks the tool breaks best. Defaults to `tfc:mineable_with_knife`
+- `.knife()`: Equivalent to `.mineableBlocksTag('tfc:mineable_with_knife').tag('tfc:knives')`
+- `.hammer()`: Equivalent to `.mineableBlocksTag('tfc:mineable_with_hammer').tag('tfc:hammers')`
 
 # Custom Blocks
 - [Aqueduct](<#aqueduct>)
