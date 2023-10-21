@@ -334,8 +334,6 @@ onEvent('tfc.rock_settings.register', event => {
 - 1st argument: The resource location of the rock layer you will be removing
   - TFC's layers are `tfc:` + the name of the rock ('chert', 'conglomerate', etc.)
 
-**Note**: Only TFC's rock layers are guaranteed to be able to be removed; if an addon adds their own rock layer, depending on how late/early they do so, their layers may not be intercepted
-
 ### Example
 ```js
 // Removes the chert rock type from the list of available rock layers
@@ -351,8 +349,6 @@ onEvent('tfc.rock_settings.register', event => {
   - `top(boolean)`: Accepts a boolean, determines if the layer is allowed to generate in the top rock layer of the world or not
   - `middle(boolean)`: Accepts a boolean, determines if the layer is allowed to generate in the middle rock layer of the world or not
   - `bottom(boolean)`: Accepts a boolean, determines if the layer is allowed to generate in the bottom rock layer of the world or not
-
-**Note**: Only TFC's rock layers are guaranteed to be able to be modified; if an addon adds their own rock layer, depending on how late/early they do so, their layers may not be intercepted
 
 ### Example
 ```js
