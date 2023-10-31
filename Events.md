@@ -89,8 +89,8 @@ TFC implements local temperature and rainfall, this is done through the use of c
 - `averageTemperature`: Returns a reference to the model's average temperature calculation, use `getValue(LevelReader, BlockPos)` to get its value
 - `averageRainfall`: Returns a reference to the model's average rainfall calculation, use `getValue(LevelReader, BlockPos)` to get its value
 - `currentTemperature`: Returns a reference to the model's current temperature calculation, use `getValue(LevelReader, BlockPos, Long, Int) to get its value
-- `airFog`: Returns a reference to the model's air fog calculation, use `getValue(LevelReader, BlockPos, Long) to get its value
-- `waterFog`: Returns a reference to the model's water fog calculation, use `getValue(LevelReader, BlockPos, Long) to get its value
+- `airFog`: Returns a reference to the model's air fog calculation, use `getValue(LevelReader, BlockPos, Long)` to get its value
+- `waterFog`: Returns a reference to the model's water fog calculation, use `getValue(LevelReader, BlockPos, Long)` to get its value
 
 If registering an advanced model the following are also available
 - `setOnWorldLoad(callback)`: Sets what should be done upon the world loading. The callback provides:
