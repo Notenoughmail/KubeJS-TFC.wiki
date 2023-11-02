@@ -3,6 +3,7 @@ This page is for features which don't fit into/warrant another page
 - [Editing Existing Recipes](<#editing-existing-recipes>)
 - [New Recipe Filters](<#new-recipe-filters>)
 - [Bindings](<#bindings>)
+- [Custom Food Traits](<#custom-food-traits>)
 
 Looking for how to limit containers? It's been moved to the [Events](<events>) page.
 
@@ -316,4 +317,23 @@ The calendars have the following methods available
 
 ```js
 Calendar.getCalendar().getTotalYears()
+```
+
+# Custom Food Traits
+Food traits are applied to food items while in a container or after completion of a recipe (i.e. `Burnt to a Crisp!`, `Preserved`, and `In Vinegar`) and are used to affect how fast an item rots. New food traits can be made through the `tfc.food_trait.register` event which has two methods for doing so.
+
+## registerTrait(number,ResourceLocation)
+This registers a new food trait with a decay modifier given by the number, in the namespace of the provided `ResourceLocation`
+
+## registerTraitWithName(number,ResourceLocation,String)
+This registers a new food trait with s decay modifier given by the number, in the namespace of the provided `ResourceLocation` which provides a tooltip to an item with this modifier matching the given string.
+
+## Examples
+```js
+onEvent('tfc.food_trait.register', event => {
+    // registers a trait which increases the rate of decay
+    event.registerTrait(1.4, 'kubejs:trash')
+    // Registers a trait which slows the rate of decay and adds a tooltip of 'Saran Wrapped!'
+    event.registerTraitWithName(0.3, 'kubejs:saran_wrapped', 'Saran Wrapped!')
+})
 ```
