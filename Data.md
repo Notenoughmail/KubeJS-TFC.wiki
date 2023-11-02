@@ -1,6 +1,6 @@
 KubeJS TFC allows users to easily write some of TFC's [custom data](https://terrafirmacraft.github.io/Documentation/1.18.x/data/custom/) types without having to directly write json files (or in their [scripts](https://wiki.latvian.dev/books/kubejs-legacy/page/datapack-load-events))
 
-In the `server.datapack.first`, `server.datapack.last`, `server.datapack.low_priority`, or the `server.datapack.high_priority`[1] events there are now methods for adding
+In the `tfc.data` event there are methods for adding:
 - [Damage Resistances](<#damage-resistance>)
   - [Items](<#item-damage-resistance>)
   - [Entities](<#entity0damage-resistance>)
@@ -21,8 +21,6 @@ In the `server.datapack.first`, `server.datapack.last`, `server.datapack.low_pri
 - [FirmaLife Plantables](<#plantables>)
 - [Beneath Nether Fertilizers](<#nether-fertilizers>)
 
-[1]: The difference between these is unclear, in testing I used `server.datapack.first` and things worked fine, so that's what will be used here
-
 Additionally, there is a way to access some of the data TFC attaches to players when you have access to a `PlayerJS` object, see [here](<#attached-tfc-data>) for specifics
 
 # Damage Resistances
@@ -42,7 +40,7 @@ TFC has two different types of damage resistance, item and entity
 ### Example
 ```js
 // Gives diamond leggings very high resistance against piercing and a slight weakness against crushing
-onEvent('server.datapack.first', event => {
+onEvent('tfc.data', event => {
     event.addTFCItemDamageResistance('minecraft:diamond_leggings', 'p=1000000, c=-50')
 })
 ```
@@ -59,7 +57,7 @@ onEvent('server.datapack.first', event => {
 ### Example
 ```js
 // Makes land prey slightly strong against crushing damage and weak towards piercing damage
-onEvent('server.datapack.first', event => {
+onEvent('tfc.data', event => {
     event.addTFCEnttiyDamageResistance('tfc:land_prey', 'c=20, p=-3000')
 })
 ```
@@ -83,7 +81,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 ## Example
 ```js
 // Makes spring water drinkable, with a consume chance of 0.5, giving 2 thirst, and applying the thirst and glowing effects
-onEvent('server.datapack.first', event => {
+onEvent('tfc.data', event => {
     event.addTFCDrinkable('tfc:spring_water', e => {
         e.consumeChance(0.5)
         e.thirst(2)
@@ -108,7 +106,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 ## Example
 ```js
 // Make coarse dirt apply 50% of every fertilizer type
-onEvent('server.datapack.first', event => {
+onEvent('tfc.data', event => {
     event.addTFCFertilizer('minecraft:coarse_dirt', 'n=0.5, p=0.5, k=0.5')
 })
 ```
@@ -136,7 +134,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 ## Example
 ```js
 // Makes vanilla steak a TFC food item, giving it 20 protein, 2 saturation, and 6 hunger
-onEvent('server.datapack.first', event => {
+onEvent('tfc.data', event => {
     event.addTFCFoodItem('minecraft:cooked_beef', e => {
         e.protein(20)
         e.saturation(2)
@@ -156,7 +154,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 ## Example
 ```js
 // Makes coal blocks burn at 1800℃ for 1200 ticks
-onEvent('server.datapack.first', event => {
+onEvent('tfc.data', event => {
     event.addTFCFuel('minecraft:coal_block', 1800, 1200)
 })
 ```
@@ -173,7 +171,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 ## Example
 ```js
 // Gives netherite ingots a heat definition that makes them heat up slower than most materials and able to forge at 1450℃
-onEvent('server.datapack.first', event => {
+onEvent('tfc.data', event => {
     event.addTFCHeat('minecraft:netherite_ingot', 3.05, null, 1450)
 })
 ```
@@ -193,7 +191,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 ## Example
 ```js
 // Makes dirt huge and heavy
-onEvent('server.datapack.first', event => {
+onEvent('tfc.data', event => {
     event.addTFCItemSize('minecraft:dirt', 's=huge, w=heavy')
 })
 ```
@@ -209,7 +207,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 ## Example
 ```js
 // Allows all tfc:alcohols to burn in all tfc:lamps for 300 ticks per mB
-onEvent('server.datapack.first', event => {
+onEvent('tfc.data', event => {
     event.addTFCLampFuel('#tfc:alcohols', '#tfc:lamps', 300)
 })
 ```
@@ -232,7 +230,7 @@ Alternatively put `settings.dataPackOutput = true` at the top of your script fil
 ## Example
 ```js
 // Makes water melt at 0℃, heat up slowly with iron ingots as the ingot item and gold ingots as the sheet item
-onEvent('server.datapack.first', event => {
+onEvent('tfc.data', event => {
     event.addTFCMetal('minecraft:water', 0, 50, 'minecraft:iron_ingot', 'minecraft:gold_ingot', 0)
 })
 
@@ -257,7 +255,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 ## Example
 ```js
 // Makes cobblestone walls support 1 above them, 1 below them, and three horizontally away from them
-onEvent('server.datapack.first', event => {
+onEvent('tfc.data', event => {
     event.addTFCSupport('minecraft:cobblestone_wall', 1, 1, 3)
 })
 ```
@@ -273,7 +271,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 ## Example
 ```js
 // Associates dirt with the tfc:blocks/clay/loam loot table when sluiced
-onEvent('server.datapack.first', event => {
+onEvent('tfc.data', event => {
     event.addTFCSluicing('minecraft:dirt', 'tfc:blocks/clay/loam')
 })
 ```
@@ -291,7 +289,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 ## Example
 ```js
 // Associates dirt with the tfc:blocks/clay/loam loot table when panned and uses the full quartzite native gold and native gold result models
-onEvent('server.datapack.first', event => {
+onEvent('tfc.data', event => {
     event.addTFCPanning('minecraft:dirt', 'tfc:blocks/clay/loam', ['tfc:item/pan/native_gold/quartzite_full', 'tfc:item/pan/native_gold/result'])
 })
 ```
@@ -311,7 +309,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
 ## Example
 ```js
 // Makes it so barley can grow anywhere between hydration levels of 70 to 75 with a wiggle range of 30
-onEvent('server.datapack.first', event => {
+onEvent('tfc.data', event => {
     event.addTFCClimateRange(climate => {
         climate.minHydration(70)
         climate.maxHydration(75)
@@ -341,7 +339,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/data/
  * - at least 13 blocks below sea level
  * - no brighter than 7
  */
-onEvent('server.datapack.first', event => {
+onEvent('tfc.data', event => {
     event.addTFCFauna(climate => {
         climate.minTemp(3)
         climate.maxTemp(23)
@@ -364,7 +362,7 @@ See the [main page](https://github.com/eerussianguy/firmalife/wiki/Datapack-Docu
 ## Example
 ```js
 // Makes green glass a tier 5 greenhouse block, the same as treated wood greenhouses
-onEvent('server.datapack.first', event => {
+onEvent('tfc.data', event => {
     event.addFLGreenhouse('minecraft:green_glass', 5)
 })
 ```
@@ -396,7 +394,7 @@ See the [main page](https://github.com/eerussianguy/firmalife/wiki/Datapack-Docu
 ## Example
 ```js
 // Makes oak saplings plantable in bonsai planters in a greenhouse tier of 15 or more
-onEvent('server.datapack.first', event => {
+onEvent('tfc.data', event => {
     event.addFLPlantable('minecraft:oak_sapling', e => {
         e.planter('bonsai')
         e.tier(15)
@@ -425,7 +423,7 @@ onEvent('server.datapack.first', event => {
 ## Example
 ```js
 // Makes crimson fungus apply 70% flame and 20% death
-onEvent('server.datapack.first', event => {
+onEvent('tfc.data', event => {
     event.addBeneathFertilizer('minecraft:crimson_fungus', 'f=0.7, d=0.2')
 })
 ```
