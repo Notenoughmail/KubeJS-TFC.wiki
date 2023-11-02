@@ -1,6 +1,6 @@
 KubeJS TFC allows users to easily build some of TFC's world generation [features](https://terrafirmacraft.github.io/Documentation/1.18.x/worldgen/features/)
 
-In the `server.datapack.first`, `server.datapack.last`, `server.datapack.low_priority`, or the `server.datapack.high_priority`[1] events there are now methods for
+In the `tfc.worldgen.data` event there are methods for:
 - [Adding Features to TFC's World](<#adding-features>)
 - [Geodes](<#geodes>)
 - [Boulders](<#boulders>)
@@ -12,10 +12,8 @@ Have a look through some [examples](<#examples>) at the bottom of the page
 
 Additionally, there is a new startup event `tfc.rock_settings.register` which is used to add, remove, and modify rock layers in TFC's default world generation, the methods can be found [here](<#rock-layers>)
 
-[1]: The difference between these is unclear, in testing I used `server.datapack.first` and things worked fine, so that's what will be used here
-
 # Adding Features
-Much of TFC's world generation configuration is done through tags. in the `tags.worldgen.placed_feature` server event features will have to added to their respective tags, in each example this will be done with the appropriate tag for the feature
+Much of TFC's world generation configuration is done through tags. in the `tags.worldgen.placed_feature` server event features will have to be added to their respective tags, in each example this will be done with the appropriate tag for the feature
 
 A full list of available tags is also available [here](https://terrafirmacraft.github.io/Documentation/1.18.x/worldgen/tags/#placed-feature-tags)
 
@@ -33,7 +31,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/world
 ```js
 // Builds a geode with an outer state of logs in the z direction, middle state of hardened basalt, and inner state of raw quartzite with 6 weight
 // and cut copper with 1 weight. The placement is identical to TFC's default geode placement
-onEvent('server.datapack.first', event => {
+onEvent('tfc.worldgen.data', event => {
     event.buildTFCGeode('geode_test', e => {
         e.outer('minecraft:oak_log[axis=z]')
         e.middle('tfc:rock/hardened/basalt')
@@ -75,7 +73,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/world
 ```js
 // Builds a boulder which is made of the gravel and cobble corresponding to the type the boulder is in for limestone and shale
 // The placement is identical to TFC's default boulder placement
-onEvent('server.datapack.first', event => {
+onEvent('tfc.worldgen.data', event => {
     event.buildTFCBoulder('ae2:boulder_test', e => {
         e.state('tfc:rock/raw/limestone', 'tfc:rock/gravel/limestone', 'tfc:rock/cobble/limestone')
         e.state('tfc:rock/raw/shale', 'tfc:rock/gravel/shale', 'tfc:rock/cobble/limestone')
@@ -107,7 +105,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/world
 ## Example
 ```js
 // Builds a thin spike feature using a custom block 'lava_spike'. The placement is identical to TFC's default for calcite
-onEvent('server.datapack.first', event => {
+onEvent('tfc.worldgen.data', event => {
     event.buildTFCThinSpike('thin_spike_test', e => {
         e.state('kubejs:lava_spike')
         e.radius(8)
@@ -177,7 +175,7 @@ See the [main page](https://terrafirmacraft.github.io/Documentation/1.18.x/world
 //      gold and iron blocks in andesite,
 //      and dark oak and oak logs in rhyolite and basalt
 //      with an indicator of a custom loose rock[3]
-onEvent('server.datapack.first', event => {
+onEvent('tfc.worldgen.data', event => {
     event.buildTFCVein('vein_test', e => {
         e.rarity(5)
         e.size(20)
