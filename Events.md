@@ -1,3 +1,5 @@
+### Notice: This page *only* applies to the 1.18 version
+
 KubeJS TFC adds several JS events
 
 - [Rock Settings](<World-Generation#rock-layers>)
