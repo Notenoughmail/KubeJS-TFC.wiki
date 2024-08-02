@@ -1,3 +1,5 @@
+### Notice: This page *only* applies to the 1.18 version
+
 KubeJS TFC adds the ability to write TFC's [ingredient types](https://terrafirmacraft.github.io/Documentation/1.18.x/data/ingredients/) in your scripts
 
 - [Not Rotten](<#not-rotten>)
