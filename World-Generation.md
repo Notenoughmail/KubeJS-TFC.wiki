@@ -1,3 +1,5 @@
+### Notice: This page *only* applies to the 1.18 version
+
 KubeJS TFC allows users to easily build some of TFC's world generation [features](https://terrafirmacraft.github.io/Documentation/1.18.x/worldgen/features/)
 
 In the `tfc.worldgen.data` event there are methods for:
