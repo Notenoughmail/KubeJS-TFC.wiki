@@ -1,3 +1,5 @@
+### Notice: This page *only* applies to the 1.18 version
+
 KubeJS TFC provides the ability to make your own version of some of TFC's items and blocks
 
 [Jump to items](<#custom-items>)
