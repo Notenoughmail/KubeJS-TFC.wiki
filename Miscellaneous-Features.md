@@ -1,3 +1,5 @@
+### Notice: This page *only* applies to the 1.18 version
+
 This page is for features which don't fit into/warrant another page
 
 - [Editing Existing Recipes](<#editing-existing-recipes>)
