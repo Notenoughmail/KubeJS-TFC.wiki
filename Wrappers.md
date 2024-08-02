@@ -1,3 +1,5 @@
+### Notice: This page *only* applies to the 1.18 version
+
 KubeJS TFC has three wrappers present to help with writing TFC recipes
 - [Block Ingredient](<#block-ingredient>)
 - [Fluid Stack Ingredient](<#fluid-stack-ingredient>)
