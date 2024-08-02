@@ -1,3 +1,5 @@
+### Notice: This page *only* applies to the 1.18 version
+
 # Recipe Types
 The following recipes are supported by KubeJS TFC
 - [Alloy](#alloy)
